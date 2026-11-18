@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "date": "2026-11-18",
+  "checks": [
+    "36 released source-file hashes match the manifest",
+    "9 independent outcomes, 270 recorded requests and 71 missing-old_string edit requests checked by build_package.py",
+    "13 selected token-drop events match raw traces and the official event table",
+    "57 returned read ranges, old/new line counts and latest-exposure token-drop links independently recomputed",
+    "Confirmed source-write steps match accepted editor results and the evidenced shell-edit exception",
+    "13 scoped human annotation rows agree with the exported call table",
+    "Group counts recomputed from the nine run summaries",
+    "English-only package content, local Markdown links and trailing whitespace checked"
+  ],
+  "limitations": [
+    "No model inference or verifier replay",
+    "Utility and information loss are not established by mechanical verification",
+    "Issue comment is a draft; no Issue comment is posted by this verification"
+  ],
+  "artifact_sha256": {
+    "call-evidence.csv": "8e91fbb37dee09d79a8a1c39f8753db054799204011097c446bbed1175ca218f",
+    "compaction-events.csv": "e8ce8da7b40d16bc435f00adc8d3d58042d51cfe7cb743cc885c24875da0434f",
+    "edit-boundaries.csv": "3268fe46da2f81ab693fbd02680ce7ee890cc088a9b21f28b59ac1eb2d2c88e3",
+    "evidence-manifest.json": "5d5674f633cb42bc8cc672f0ceb08d40b7bca151d58a4d6ec7fe58b5605e76e1",
+    "group-summary.csv": "b262ed7f0494c5d550d6411ba3f9f06da0d243b5c57f28eee2a8bc152f2701b0",
+    "human-annotations.csv": "2ccf5bef52152b533990b3c9c78d39f5142771992d4d420e951cf4313650d83a",
+    "issue33-progress-comment.md": "ff4d3702384b97043807e219613ddc91e1c8b97901dbaa3faa6a9f0eb71e990f",
+    "read-evidence.csv": "df2e6d76a4cce5474bc690e6562de84f1a31e6a848ef623c4a2eb2e79c112732",
+    "reading-review.md": "223e66e6a267ccc9512081ef989fbbe95cbad39ce5754e84f529fa36900b64ad",
+    "run-summary.csv": "9b70c37229e29dccf00f3e5970ebcdcdf03294bf5c43998d6e13a5814a213dd8"
+  }
+}
