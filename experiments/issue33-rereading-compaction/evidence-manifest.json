@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-18",
+  "date": "2026-11-25",
   "owner": "liaodid",
   "reviewer_requested": "Sholpan1no",
-  "status": "first_comparison_ready_for_owner_and_peer_review_not_exhaustive_annotation",
+  "status": "owner_approved_v2_policy_revision_peer_review_pending_not_exhaustive_annotation",
   "release": "https://github.com/jwj1342/gemma-agent-lab-data/releases/tag/budgetfit-eight-seeds-20261115",
   "source_root_name": "gemma-agent-lab-budgetfit-eight-seeds",
   "source_files": [
@@ -239,5 +239,27 @@
   "non_independence": "Nine attempts on three selected tasks; six shared-trace contrasts are not independent samples. r4 s0-s2 duplicate the eight-seed release.",
   "historical_review": "https://github.com/jwj1342/gemma-agent-lab-data/blob/ff9857358d7138b77273c48bcec35b467d714032/experiments/issue14-rereading-review/reading-review.md",
   "semantic_limit": "No reconstructed model context. Token drops and repeated ranges do not establish forgotten information or causal effects.",
-  "owner_approval": "Owner confirmed that the English report accurately expresses the final judgments and authorized a PR and Sholpan review."
+  "owner_approval": "Owner approved the definitions report, cross-compaction exemption and context reacquisition overhead distinction, and authorized updating the existing PR and responding on Issues #33 and #36.",
+  "policy_revision": {
+    "version": "v2",
+    "date": "2026-11-25",
+    "previous_commit": "c9d436f0a9068d7e03b3a5adae5a403cf6935cfc",
+    "historical_human_annotations_sha256": "2ccf5bef52152b533990b3c9c78d39f5142771992d4d420e951cf4313650d83a",
+    "previous_artifact_sha256": {
+      "reading-review.md": "223e66e6a267ccc9512081ef989fbbe95cbad39ce5754e84f529fa36900b64ad",
+      "call-evidence.csv": "8e91fbb37dee09d79a8a1c39f8753db054799204011097c446bbed1175ca218f",
+      "read-evidence.csv": "df2e6d76a4cce5474bc690e6562de84f1a31e6a848ef623c4a2eb2e79c112732",
+      "run-summary.csv": "9b70c37229e29dccf00f3e5970ebcdcdf03294bf5c43998d6e13a5814a213dd8",
+      "group-summary.csv": "b262ed7f0494c5d550d6411ba3f9f06da0d243b5c57f28eee2a8bc152f2701b0",
+      "evidence-manifest.json": "5d5674f633cb42bc8cc672f0ceb08d40b7bca151d58a4d6ec7fe58b5605e76e1",
+      "verification.json": "62ac21e2140aa4f6084d7434454628ddad84db36603c0f72dcef3b02c253fdc9"
+    },
+    "changed_redundant_labels": 3,
+    "historical_fields": "human_usefulness, human_rationale, utility_status and human_annotation_status retain the original v1 adjudication; human-annotations.csv is byte-identical to v1.",
+    "current_fields": "Use redundancy_policy_version, redundancy_assessment and redundancy_counted for v2; blank redundancy_counted means unadjudicated, not false.",
+    "exemption": "Any old line crossing a supported token-drop signal since its latest same-version read exempts the read call; retain mixed-line counts and all request/time/token costs.",
+    "interpretation": "Cross-compaction reads are context reacquisition overhead, potentially necessary at the time and potentially avoidable through workflow changes; neither forgetting nor utility is established.",
+    "source_evidence_unchanged": true,
+    "reproducibility": "python3 verify-package.py --source-root /path/to/gemma-agent-lab-budgetfit-eight-seeds; add --historical-audit /path/to/reviewed-v1 to check the 3,012-request historical total"
+  }
 }

@@ -1,9 +1,11 @@
 # Matched rereading and compaction review for Issue #33
 
-Owner: liaodid. Human decisions integrated on 2026-11-18. Requested peer reviewer: Sholpan1no.
-Status: first comparison for review; remaining per-call proposals are not exhaustively human adjudicated.
+Owner: liaodid. Original human decisions: 2026-11-18. Policy v2 approved by the owner: 2026-11-25. Requested peer reviewer: Sholpan1no.
+Status: revised comparison for peer review; remaining per-call proposals are not exhaustively human adjudicated.
 
-The reviewed examples do not support treating every reread, or every reread after a token drop, as wasted work or forgotten information. Among five wholly repeated pre-source-edit reads, the reviewer judged two useful confirmations and three redundant. Both successful and failed attempts contain redundant reads after a token-drop signal. The traces establish timing and repeated source ranges, but not which information the model actually lost.
+Policy v2 excludes cross-compaction rereads from the redundancy count and records them separately as **context reacquisition overhead**. Such reads may be necessary given the available context while remaining candidates for workflow optimization. Among five wholly repeated pre-source-edit reads, four are exempt under this rule and one is useful confirmation without an intervening signal. Three historical redundant judgments are now excluded from counting; their original annotations remain preserved. The traces establish timing and repeated source ranges, but not which information the model actually lost or whether every exempted read was useful.
+
+See [the unified definitions and revision report](issue36-definitions.md) for the response to #36, precise counting rules, changed calls, and the distinction between local necessity and potentially avoidable workflow cost.
 
 ## Scope and provenance
 
@@ -20,11 +22,13 @@ This follows [Issue #33](https://github.com/jwj1342/gemma-agent-lab/issues/33) a
 
 **Novelty** measures returned `read_file` line ranges within the same source version. A wholly previous range contains no newly exposed lines; a mixed range contains both old and new lines. This is a read-file exposure measure, not a complete model of information obtained from searches, commands or the actual prompt. Confirmed file mutations reset the relevant source-version coverage. Line counts use the actual returned content, so `rich_3063/s2` step 23 contributes lines 50-67 despite metadata ending at 68.
 
-**Usefulness** is the human judgment: confirmation is useful checking; redundant means judged unnecessary. Confirmation intent can still be judged redundant. This is separate from novelty and token-drop timing. Unreviewed usefulness remains unadjudicated.
+**Historical usefulness** is the original v1 human judgment: confirmation means useful checking; redundant means judged unnecessary under that review. These judgments remain in `human_usefulness` and in the unchanged `human-annotations.csv`. They are historical evidence, not the current redundancy numerator.
+
+**Policy v2 redundancy** applies the compaction exemption first: any repeated line crossing a supported signal since its latest same-version exposure makes the read `cross_compaction_reread`, with `redundancy_counted = False`. Other reviewed redundant calls remain counted; other reviewed useful calls are not counted. Blank `redundancy_counted` means unadjudicated, not false. Mixed reads retain their old/new line counts. Exemption does not establish utility, remove resource costs, or remove a read from the total-read denominator. Original utility judgments and the current counting policy are separate fields.
 
 **Execution** records whether the tool request ran or failed. An exception can be a valid bug reproduction; malformed requests are not successful source reads. The two reviewed valid reproductions are kept separate from utility judgments.
 
-**Compaction signal** means a decrease strictly greater than 2,500 between consecutive available numeric `prompt_tokens`. Missing metrics are skipped and recorded. A signal at a step precedes that step's tool result. All 13 selected signals agree with the released event table, and none bridges a missing-metric LLM step. For repeated source lines, the comparison uses each line's latest same-version read, avoiding attributing already refreshed lines to an older drop.
+**Compaction signal** means a decrease strictly greater than 2,500 between consecutive available numeric `prompt_tokens`. Missing metrics are skipped and recorded in signal detection; a link spanning missing-metric model steps is uncertain and cannot alone establish an exemption. A signal at a step precedes that step's tool result. All 13 selected signals agree with the released event table, and none bridges a missing-metric LLM step. For repeated source lines, the comparison uses each line's latest same-version read, avoiding attributing already refreshed lines to an older drop.
 
 **Forgotten information is not established.** The model's actual per-turn input and summary contents were not reconstructed. Crossing a token drop is a proxy observation, not proof that information was removed, forgotten or causally responsible for a reread.
 
@@ -47,7 +51,9 @@ Counts below are descriptive. Utility counts cover only explicitly reviewed call
 | Reads with any old lines crossing a token drop since their latest exposure | 3 | 2 |
 | Forgotten-information reads | Not established | Not established |
 | Human-reviewed useful confirmation reads | 0 | 2 |
-| Human-reviewed redundant reads | 2 | 1 |
+| Historical v1 human-reviewed redundant reads | 2 | 1 |
+| Counted redundant reads under v2 among reviewed calls | 0 | 0 |
+| Context reacquisition reads exempted under v2, including mixed reads | 3 | 2 |
 | Reads without an individual human utility judgment | 18 | 18 |
 | Human-reviewed redundant non-read requests | 4 | 0 |
 | Malformed `read_file` requests | 0 | 0 |
@@ -55,7 +61,7 @@ Counts below are descriptive. Utility counts cover only explicitly reviewed call
 | Attempts with a token-drop signal before C / whole trace if no C | 2/4 | 3/5 |
 | Attempts with a token-drop signal before A / whole trace if no A | 1/4 | 2/5 |
 
-The five wholly previous-range reads split as follows: failures, two redundant; successes, two useful confirmations and one redundant. Four of these five cross a token drop; the fifth, `rich_3063/s2` step 23, is useful confirmation without a drop. One additional mixed read crosses a drop but exposes 70 new lines and only one old line. These observations do not identify a reliable failure classifier or estimate a compaction effect.
+Under v2, the five wholly previous-range reads split into four cross-compaction exemptions (two unresolved, two resolved) and one useful confirmation without a signal (`rich_3063/s2` step 23). One additional mixed read is exempt because one old line crosses a signal; its other 70 lines are new and its human utility remains unadjudicated. The old pre-edit redundant counts of 2/1 are retained only as v1 history. Zero counted redundant reads under v2 applies to the reviewed subset, not all 41 pre-edit reads. These observations do not identify a reliable failure classifier or estimate a compaction effect.
 
 ## First edits and outcomes
 
@@ -75,7 +81,7 @@ Call numbers below are one-based recorded tool requests, not charged-call counte
 
 For example, `fastapi_5624/s0` has a rejected temporary-file write at step 10, a token drop at 15 and its first source write at 16. It is negative under A and positive under C. `rich_3506/s1` mutates source through `sed` at step 23, supported by later source/diff observations; there is no accepted editor-tool call. These are boundary differences, not contradictory results.
 
-## Evidence examples and final human decisions
+## Evidence examples, historical judgments, and v2 counting
 
 ### rich_3063: repeated probing without an edit versus useful targeted confirmation
 
@@ -85,11 +91,11 @@ Success s1 has a human-accepted bug reproduction at step 10 and edits at step 11
 
 ### fastapi_5624: similar token-drop timing, different utility and execution outcomes
 
-Success s1 rereads lines 240-260 at step 15 after the step-13 drop. The final owner judgment is **redundant**, superseding the earlier conditional branch-confirmation interpretation. At step 17 it rereads lines 200-300: 80 old lines cross the drop, but 21 were refreshed at step 15. The owner retains **confirmation**, describing its purpose as checking whether a modification occurred. No intervening source write was observed; the judgment describes checking intent, not an actual modification.
+Success s1 rereads lines 240-260 at step 15 after the step-13 drop. The November 18 owner judgment was **redundant**, superseding the earlier conditional branch-confirmation interpretation. Under the November 25 policy v2, this read is **cross-compaction and excluded from redundancy counting**, while retaining that historical judgment. At step 17 it rereads lines 200-300: 80 old lines cross the drop, but 21 were refreshed at step 15. The owner retains **confirmation**, describing its purpose as checking whether a modification occurred. No intervening source write was observed; the judgment describes checking intent, not an actual modification.
 
-Failure s2 rereads 41 old lines at step 20 and 83 old lines at step 23 after the step-17 drop. The owner explicitly maintains **redundant** for both after reviewing that timing. The step-17 read itself is predominantly new information (70 new lines, one old boundary line); step 18 adds 40 new lines and repeats one already refreshed boundary line. Neither mixed read should be counted wholesale as lost-information recovery.
+Failure s2 rereads 41 old lines at step 20 and 83 old lines at step 23 after the step-17 drop. The original v1 judgments were **redundant** for both after reviewing that timing. Policy v2 excludes both from the redundancy count as cross-compaction rereads. The step-17 read itself is predominantly new information (70 new lines, one old boundary line); step 18 adds 40 new lines and repeats one already refreshed boundary line. Neither mixed read should be counted wholesale as lost-information recovery.
 
-At step 24, s2 expresses a list-copy plan but begins 59 identical malformed edit requests, steps 24-82, missing `old_string`. That is one initial failure plus 58 retries. The second drop at step 46 occurs after the loop began and cannot explain its onset. The run hits the 80-turn limit with no patch. This is a visible argument-recovery failure alongside redundant rereading; their separate causal contributions are not estimated.
+At step 24, s2 expresses a list-copy plan but begins 59 identical malformed edit requests, steps 24-82, missing `old_string`. That is one initial failure plus 58 retries. The second drop at step 46 occurs after the loop began and cannot explain its onset. The run hits the 80-turn limit with no patch. This is a visible argument-recovery failure alongside cross-compaction rereading; their separate causal contributions are not estimated. The read exemption does not change the malformed-edit counts.
 
 Success s0 crosses a drop before the useful reproduction at step 15 and source edit at 16, without an intervening source reread. Success therefore cannot be credited to rereading recovery in this case.
 
@@ -103,17 +109,20 @@ Failure s2 repeats a probe at steps 7-8 without a token drop; the final owner ju
 
 ## Interpretation and remaining work
 
-This first comparison answers the maintainer's request for examples and a failures-versus-successes table. Reread novelty, human utility, token-drop timing and execution recovery need separate labels. Successful attempts can contain redundant rereads and malformed requests; useful confirmation can occur without a drop; a drop can precede a successful edit without any rereading recovery. These counterexamples narrow the mechanism hypothesis but do not test an intervention.
+This revised comparison answers the maintainer's request for examples and a failures-versus-successes table, and the linked definitions answer #36. Reread novelty, historical human utility, token-drop timing, current redundancy counting and execution recovery remain distinct. Under v2 there are no counted redundant reads in the reviewed pre-edit subset of either outcome group; this supersedes the earlier pre-edit redundancy comparison. A resolved run still has a reviewed redundant post-edit read without an intervening signal. Useful confirmation can occur without a drop, and a drop can precede a successful edit without rereading recovery. These observations do not test an intervention.
 
-Sholpan's review should check the five fully repeated pre-edit reads, especially the different utility judgments on the two s1 FastAPI reads and the redundant judgments after the s2 drop. Remaining work is to adjudicate the four mixed-range reads if utility is needed for every overlapping read, and to review the remaining per-call proposals before claiming exhaustive annotation. Broader task/seed coverage would be needed before estimating general failure/success rates. No result here validates a prompt change or training route.
+Sholpan's review should check the v2 exemption on the five fully repeated pre-edit reads, the three changes listed in [policy-revisions.csv](policy-revisions.csv), and the separation of historical utility from current counting. Cross-compaction rereading remains a potential workflow cost; proving that it can be safely avoided requires a controlled intervention. Remaining work is to adjudicate the four mixed-range reads if utility is needed for every overlapping read, and to review the remaining per-call proposals before claiming exhaustive annotation. Broader task/seed coverage would be needed before estimating general failure/success rates. No result here validates a prompt change or training route.
 
 ## Files
 
-- [human-annotations.csv](human-annotations.csv): 11 final utility decisions and two execution-only decisions, with prior labels and source question identifiers.
-- [call-evidence.csv](call-evidence.csv): all 270 requests, draft novelty/utility/execution proposals, explicit human-judgment scope and trace hashes.
-- [read-evidence.csv](read-evidence.csv): all 57 reads, source-version range novelty and latest-exposure token-drop links.
+- [human-annotations.csv](human-annotations.csv): unchanged v1 record of 11 utility decisions and two execution-only decisions, with prior labels and source question identifiers.
+- [policy-revisions.csv](policy-revisions.csv): the three v1 redundant reads excluded under the owner-approved v2 policy.
+- [issue36-definitions.md](issue36-definitions.md): counting units, edit boundaries, revised policy and its effects.
+- [call-evidence.csv](call-evidence.csv): all 270 requests, original proposals and human-judgment scope, trace hashes, and explicit v2 counting fields. Historical `human_usefulness` and rationale fields are preserved.
+- [read-evidence.csv](read-evidence.csv): all 57 reads, source-version range novelty, latest-exposure token-drop links and v2 counting fields. `utility_status` continues to describe the original human review; an exemption is not a new utility judgment.
 - [run-summary.csv](run-summary.csv), [group-summary.csv](group-summary.csv): per-run and grouped counts with explicit denominators.
 - [compaction-events.csv](compaction-events.csv), [edit-boundaries.csv](edit-boundaries.csv): 13 events and all three edit boundaries for nine attempts.
 - [evidence-manifest.json](evidence-manifest.json): release-relative source hashes, annotation-input hashes and analysis conventions.
 - [verification.json](verification.json): checks performed on this package.
-- [issue33-progress-comment.md](issue33-progress-comment.md): English comment draft; not posted automatically.
+- [verify-package.py](verify-package.py): read-only CPU verification against the released source bundle; run with `--source-root /path/to/gemma-agent-lab-budgetfit-eight-seeds`. Use `--write-verification` only when deliberately refreshing the verification record.
+- [issue33-progress-comment.md](issue33-progress-comment.md): English revision notice and response to the maintainer, prepared for publication with this revision.
