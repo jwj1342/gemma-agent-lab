@@ -150,6 +150,14 @@ logs in the ignored `runs/2026-11-26-issue39-tenacity_645/`.
 This is a reproducibility limit of the CPU verifier for VCS-versioned repositories, worth fixing in the harness
 (setuptools_scm/hatch-vcs pretend version plus a pip-less venv fallback) before using tenacity-family tasks.
 
+**Case 5 update (2026-11-30): environment-blocked -> verified.** The blocker was in our harness, not the task.
+`make_mined_verifier_notebook.py` now exports `SETUPTOOLS_SCM_PRETEND_VERSION` (and the per-distribution
+variant) for the editable step, and if that build still fails it writes a `workspace.pth` entry into the
+sandbox site-packages and keeps the import-provenance check as the guard. With that, the frozen patch for
+`tenacity_645` grades as valid controls and `teacher_resolved: true` (kernel
+`junzhejiao/teacher-verification-20261126-case5` v4). The case moves from environment-blocked to verified;
+`tenacity_615` now only needs a statement that names a change.
+
 ## Case 6 (2026-11-26, same session)
 
 **`mistune_486` — executed, resolved.** "Preserve literal hashes at the end of headings." The markdown

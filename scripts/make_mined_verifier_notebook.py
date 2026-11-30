@@ -6,6 +6,7 @@ No inference, model weights, credentials, or competition submission are involved
 import argparse
 import ast
 import base64
+import os
 import gzip
 import hashlib
 import json
@@ -86,9 +87,20 @@ def offline_dependencies(manager, sandbox_id, repo='', **kwargs):
     if done.returncode:
         raise ContainerSetupError(done.stdout + done.stderr)
     editable = command[:command.index('--no-build-isolation') + 1] + ['--no-deps', '-e', str(workspace)]
-    done = subprocess.run(editable, capture_output=True, text=True, timeout=180)
+    dist = repo.split('/')[-1].replace('-', '_')
+    env = dict(os.environ,
+               SETUPTOOLS_SCM_PRETEND_VERSION='0.0.0',
+               **{'SETUPTOOLS_SCM_PRETEND_VERSION_FOR_' + dist.upper(): '0.0.0'})
+    done = subprocess.run(editable, capture_output=True, text=True, timeout=180, env=env)
     if done.returncode:
-        raise ContainerSetupError(done.stdout + done.stderr)
+        # Sandboxes without pip cannot build editable metadata (some repositories also derive their
+        # version from git tags, which a tarball checkout does not have). Fall back to a path entry so
+        # the workspace is importable, and keep the provenance check below as the guard.
+        site = sorted(paths['venv'].glob('lib/python*/site-packages'))
+        if not site:
+            raise ContainerSetupError(done.stdout + done.stderr)
+        (site[0] / 'workspace.pth').write_text(str(workspace) + chr(10))
+        print('editable install failed; workspace.pth fallback applied', flush=True)
     module = repo.split('/')[-1].replace('-', '_')
     probe = subprocess.run([str(python), '-c', 'import importlib.util;print(importlib.util.find_spec('
                             + repr(module) + ').origin)'], cwd=workspace, capture_output=True, text=True)
