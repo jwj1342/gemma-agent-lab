@@ -8,10 +8,30 @@ bundle and a smaller PR diff. The assignment remains open until those outputs ar
 | --- | --- |
 | Source inventory and permissions | #41, approved by the maintainer |
 | Provisional cohort | 105 tasks over seven repositories, selected from 220 legacy rc=0/1 rows |
-| Full official CPU controls | `junzhejiao/issue34-official-controls-105-20261201` version 1 |
-| Candidate timing preflight | `junzhejiao/issue34-l4-calibration-20261201` version 1 |
+| Full official CPU controls | 105 of 105 checked, 94 accepted, in `junzhejiao/issue34-official-controls-105-20261201` version 1 |
+| Candidate timing preflight | 1,602.834 wall seconds on four NVIDIA L4s in `junzhejiao/issue34-l4-calibration-20261201` version 1 |
 | H100 session budget | 4 minutes and 28 calls, with a separate comparison against actual L4 time |
 | Review | PR #42 keeps the mined tooling and moves the control gate to the #26 batch notebook |
+
+The [runtime receipt](../../resource/manifests/issue34-runtime-20261201.json) preserves all 105 control
+rows and the 94 accepted IDs in frozen order. Click 34, tomlkit 26, mobly 17, lark 8, sqlparse 7 and
+ml_collections 2 passed. Exclusions are five arrow tasks with failed gold tests, two ml_collections
+tasks with pytest usage/collection status, and four mobly tasks without verifier exit codes. Preserve
+the exclusions rather than substituting tasks after examining controls.
+
+The L4 run compiled, attempted three tasks with valid controls and independently resolved rich_3454.
+Rich_3506 reached the 8-minute agent cap and fastapi_9753 failed verification. Agent times were
+249.4, 480.0 and 321.3 seconds. The whole notebook spent 1,436.9 seconds in batch inference and 76.6
+seconds in the three verification phases. Scaling those per-task components to 120 tasks, keeping the
+remaining setup fixed, gives an illustrative 45,571 wall seconds (12.66 hours). Three tasks provide a
+calibration point and do not establish a representative scorer runtime or a final-candidate measurement.
+
+The local offline ZIP contains 105 pinned snapshots, 31 wheels, public/verification JSONL and a manifest.
+Archive length is 50,853,325 bytes and SHA-256 is
+`7ca1cc22dad8c6e0ff5ed0d879a90cd2d65ca8812e24df666eff119fc45a52cd`.
+The separately built local bundle has its own byte identities. Revalidate the selected tasks in the
+target Trillium environment. The original measured Kaggle bundle and its input digest map are available
+through the CPU notebook output.
 
 ## Recovery procedure
 
