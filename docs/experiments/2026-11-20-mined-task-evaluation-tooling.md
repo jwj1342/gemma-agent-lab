@@ -18,10 +18,9 @@ Two evaluation problems block a judgement about a candidate that differs by one 
 
 ## What was solved
 
-- `scripts/prepare_lora_eval_notebook.py --per-task-controls` measures only the tasks whose empty/gold
-  controls both behave and records `excluded_invalid_controls`, instead of stopping the arm. The default
-  all-or-nothing behaviour is unchanged for existing callers; `tests/test_lora_eval_notebook.py` covers the
-  per-task path with a fixture where one of two tasks is valid (the suite has 20 tests).
+- `scripts/prepare_kaggle_runtime.py --per-task-controls` runs inference only for tasks with valid official
+  empty and gold controls. The batch summary records each task's control, inference and verification status.
+  Without the flag, any invalid control stops batch inference.
 - `scripts/build_mined_eval_bundle.py` rebuilds what the dataset does not ship: repository snapshots at the
   right `base_commit` (codeload tarballs, because the git protocol is blocked on this host) packed as
   `<instance_id>.tgz`, plus an offline wheel set per repository (`pip download`, cp312 manylinux), and a
