@@ -9,6 +9,7 @@ bundle and a smaller PR diff. The assignment remains open until those outputs ar
 | Source inventory and permissions | #41, approved by the maintainer |
 | Provisional cohort | 105 tasks over seven repositories, selected from 220 legacy rc=0/1 rows |
 | Full official CPU controls | 105 of 105 checked, 94 accepted, in `junzhejiao/issue34-official-controls-105-20261201` version 1 |
+| Trillium transfer | [Private data release](https://github.com/jwj1342/gemma-agent-lab-data/releases/tag/issue34-mined-offline-20261201), ten verified parts and a checksum |
 | Candidate timing preflight | 1,602.834 wall seconds on four NVIDIA L4s in `junzhejiao/issue34-l4-calibration-20261201` version 1 |
 | H100 session budget | 4 minutes and 28 calls, with a separate comparison against actual L4 time |
 | Review | PR #42 keeps the mined tooling and moves the control gate to the #26 batch notebook |
@@ -17,7 +18,8 @@ The [runtime receipt](../../resource/manifests/issue34-runtime-20261201.json) pr
 rows and the 94 accepted IDs in frozen order. Click 34, tomlkit 26, mobly 17, lark 8, sqlparse 7 and
 ml_collections 2 passed. Exclusions are five arrow tasks with failed gold tests, two ml_collections
 tasks with pytest usage/collection status, and four mobly tasks without verifier exit codes. Preserve
-the exclusions rather than substituting tasks after examining controls.
+the exclusions rather than substituting tasks after examining controls. The accepted set has 18 terse,
+69 concrete and 7 design statements. There are 25 leak-flagged and 69 unflagged tasks.
 
 The L4 run compiled, attempted three tasks with valid controls and independently resolved rich_3454.
 Rich_3506 reached the 8-minute agent cap and fastapi_9753 failed verification. Agent times were
@@ -33,6 +35,17 @@ The separately built local bundle has its own byte identities. Revalidate the se
 target Trillium environment. The original measured Kaggle bundle and its input digest map are available
 through the CPU notebook output.
 
+Download the ten parts and the checksum from the private release using a team account, then use a
+datamover to stage the verified archive on Trillium. From the download directory:
+
+```bash
+cat issue34-mined-offline-20261201.zip.part-{01..10} > issue34-mined-offline-20261201.zip
+sha256sum -c issue34-mined-offline-20261201.zip.sha256
+```
+
+Use `tasks.public.jsonl` for agent access and `tasks.jsonl` for independent verification. The original
+pinned official Python runtime is a separate prerequisite. Trillium receipt and smoke results are pending.
+
 ## Recovery procedure
 
 1. Inspect the CPU log for `VERIFIER_RESULT` records and the final `VERIFIER_SUMMARY`. Require exactly one
@@ -42,7 +55,7 @@ through the CPU notebook output.
    `mined-verifier/inputs.json`. The latter records each snapshot/wheel hash and the pinned wheelhouse
    inventory. The per-task frozen public manifests live in each task's `inputs/`. The local synchronous
    alternative is `scripts/build_mined_eval_bundle.py` with the original IDs and public source inventory.
-   Verify each hash before transfer and provide the maintainer an authenticated, team-accessible copy.
+   The private release is the workstation-built copy. Verify each hash before use.
 3. Use the official starter image, CPU controls and v31 verifier for the final cohort. For Trillium,
    the standard competition suite also expects graph and embedding artifacts. A mined-task runner
    needs to use the supplied bundle directly and avoid those mounts for an agent with graph tools disabled.
