@@ -149,6 +149,41 @@ class NotebookPreparationTests(unittest.TestCase):
         self.assertEqual(manifest['task_ids'], ['fixture_task', 'fixture_two'])
         self.assertEqual(manifest['public_task_sha256'], hashlib.sha256(public.encode()).hexdigest())
 
+    def test_batch_gate_excludes_invalid_control_before_inference(self):
+        import types
+        from unittest.mock import patch
+
+        self.generate('--agent-dir', ROOT / 'configs/baseline', '--task-ids', 'fixture_task', 'bad_task',
+                      '--per-task-controls')
+        notebook, payload = self.notebook()
+        runtime = self.work / 'runtime'
+        for side in ('empty', 'gold'):
+            for task_id in payload['task_ids']:
+                directory = runtime / 'verify' / side / task_id
+                directory.mkdir(parents=True)
+                gold = side == 'gold'
+                result = {'task_id': task_id, 'resolved': gold, 'test_exit_code': 0 if gold else 1,
+                          'test_output': '1 failed' if not gold and task_id == 'fixture_task' else ''}
+                (directory / 'result.json').write_text(json.dumps(result))
+        (runtime / 'run-manifest.json').write_text('{}')
+        calls = []
+        source = notebook['cells'][3]['source']
+        body = source[source.index('hardware=subprocess'):source.index("Path('/kaggle/working/submission.zip')")]
+        module = types.ModuleType('summarize_eval_smoke')
+        exec((ROOT / 'scripts/summarize_eval_smoke.py').read_text(), module.__dict__)
+        env = {'WORK': runtime, 'DATA': runtime, 'AGENT': runtime, 'MODEL': runtime,
+               'IDS': payload['task_ids'], 'PAYLOAD': payload, 'json': json,
+               'sys': types.SimpleNamespace(path=[]), 'time': types.SimpleNamespace(monotonic=lambda: 5),
+               'STARTED': 0, 'PHASE_SECONDS': {},
+               'subprocess': types.SimpleNamespace(check_output=lambda *a, **k: 'fixture GPU'),
+               'run_script': lambda script, args, *rest: calls.append(args)}
+        with patch.dict(sys.modules, {'summarize_eval_smoke': module}):
+            exec(body, env)
+        inference = [args for args in calls if args[0] == 'infer']
+        self.assertEqual(len(inference), 1)
+        self.assertIn('fixture_task', inference[0])
+        self.assertNotIn('bad_task', inference[0])
+
     def test_mounted_task_is_sanitized_and_runtime_outputs_are_preserved(self):
         notebook, payload = self.fresh()
         runtime = self.setup_cell(notebook, payload)

@@ -125,12 +125,16 @@ async def smoke():
                                 submission_dir=run_dir / 'inputs/agent', models=ModelRegistry(),
                                 sandbox='subprocess', wheels_dir=wheels, timeout_seconds=120)
             manager = SubprocessManager(timeout_seconds=120, system_site_packages=False)
-            result = await verification.verify_task(manager, config, task,
-                         snapshots / (task.instance_id + '.tgz'), fast_path=False,
-                         agent_patch=(task.patch if side == 'gold' else
-                                      P['teacher_patches'][task.instance_id] if side == 'teacher' else ''),
-                         start_time=time.perf_counter())
-            record = result.model_dump(mode='json', exclude={'trace'})
+            try:
+                result = await verification.verify_task(manager, config, task,
+                             snapshots / (task.instance_id + '.tgz'), fast_path=False,
+                             agent_patch=(task.patch if side == 'gold' else
+                                          P['teacher_patches'][task.instance_id] if side == 'teacher' else ''),
+                             start_time=time.perf_counter())
+                record = result.model_dump(mode='json', exclude={'trace'})
+            except (RuntimeError, OSError, ContainerSetupError) as error:
+                record = {'resolved': False, 'test_exit_code': None, 'test_output': '',
+                          'error_message': f'{type(error).__name__}: {error}'}
             record['task_id'] = task.instance_id
             record['error_message'] = record.get('error_message') or record.get('error')
             (output / 'result.json').write_text(json.dumps(record, indent=2))
@@ -147,7 +151,8 @@ async def smoke():
         rows.append(row)
         print('VERIFIER_RESULT ' + json.dumps(row), flush=True)
         for side, record in results.items():
-            print('VERIFIER_DETAIL ' + json.dumps({'task_id': task.instance_id, 'side': side, **record}), flush=True)
+            if len(P['tasks']) <= 5:
+                print('VERIFIER_DETAIL ' + json.dumps({'task_id': task.instance_id, 'side': side, **record}), flush=True)
     (WORK / 'summary.json').write_text(json.dumps(rows, indent=2))
     print('VERIFIER_SUMMARY ' + json.dumps(rows), flush=True)
 await smoke()
