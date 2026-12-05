@@ -1,0 +1,14 @@
+run,task_id,previous_step_index,step_index,previous_step_id,step_id,previous_prompt_tokens,prompt_tokens,drop,missing_metric_steps_between,strict_adjacent_available_llm
+run-s0,rich_3063,20,21,21,22,14387,5828,8559,0,True
+run-s1,rich_3063,15,16,16,17,15881,8054,7827,0,True
+run-s1,rich_3063,27,28,28,29,15236,5144,10092,0,True
+run-s2,rich_3063,25,26,26,27,14601,4040,10561,0,True
+run-s0,fastapi_5624,13,14,14,15,14805,5789,9016,0,True
+run-s1,fastapi_5624,11,12,12,13,15567,6122,9445,0,True
+run-s1,fastapi_5624,24,25,25,26,15828,6937,8891,0,True
+run-s2,fastapi_5624,15,16,16,17,15428,6510,8918,0,True
+run-s2,fastapi_5624,44,45,45,46,14342,3525,10817,0,True
+run-s0,rich_3506,9,10,10,11,19877,12121,7756,0,True
+run-s0,rich_3506,11,12,12,13,14593,9592,5001,0,True
+run-s1,rich_3506,9,10,10,11,14423,4241,10182,0,True
+run-s2,rich_3506,11,12,12,13,14606,4250,10356,0,True

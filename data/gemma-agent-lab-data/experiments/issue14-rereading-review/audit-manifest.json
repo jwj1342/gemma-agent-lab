@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "scope": "Four-case qualitative follow-up of previously reviewed budgetfit failures, not additional independent cases. Team-only; no replay or new aggregate labels.",
+  "reviewer": "liaodid",
+  "method": "User reports completed manual checking and supplied written Chinese judgments. Codex translated and verified selected trace comparisons; this is not exhaustive independent human annotation.",
+  "source_release": {
+    "repository": "jwj1342/gemma-agent-lab-data",
+    "tag": "kaggle-l4-r5",
+    "archive": "gemma-agent-lab-kaggle-l4-r5.tar.zst",
+    "archive_sha256": "8efa27ea037e3df1fb00f2fe5ce1695d25abcc0468ed71502e91552c7e60c808"
+  },
+  "source_judgments": {
+    "local_filename": "reading-review-draft.zh-CN.md",
+    "sha256": "7efd35ad2c30242988cbf4689fb3e4376b6a88bae53f191a1064a398dd558a87",
+    "language": "zh-CN",
+    "preserved_without_edit": true
+  },
+  "summary_sha256": "08e1c7d467925106f071ef19b171fce2f75bcac13dbaa2f8bb78c41248b54c11",
+  "sampling": {
+    "path": "budgetfit/agent/configs/sampling.yaml",
+    "sha256": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+    "recorded_max_output_tokens": 8192,
+    "recorded_thinking_budget": 4096
+  },
+  "cases": [
+    {
+      "task_id": "fastapi_15800",
+      "run": "budgetfit",
+      "relative_path": "budgetfit/tasks/fastapi_15800",
+      "files_sha256": {
+        "trace.json": "b760b60bfb511d9a75fb35c2c618917c5435011a90052924ddfedf782989c988",
+        "prediction.json": "1bb682c4e29d0d7603cb4ac0a338f3f83282d2336b67f42f525803a7599e0286",
+        "result.json": "bc632ecb5d7cfc97992183023dd58781938da0081cc0d459569957ac9df3def3"
+      },
+      "release_outcome": {
+        "controls_valid": true,
+        "resolved": false
+      },
+      "selected_comparisons": [
+        {
+          "earlier_step": 7,
+          "later_step": 20,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false
+        },
+        {
+          "earlier_step": 8,
+          "later_step": 23,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false
+        },
+        {
+          "earlier_step": 9,
+          "later_step": 24,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 10,
+          "later_step": 25,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 12,
+          "later_step": 29,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        }
+      ]
+    },
+    {
+      "task_id": "rich_3063",
+      "run": "budgetfit",
+      "relative_path": "budgetfit/tasks/rich_3063",
+      "files_sha256": {
+        "trace.json": "4703c0ea34ecb08badf71585452e0bc328a0c60b0fc67d2a92a4e4b3b90da045",
+        "prediction.json": "3eecaf4651a3eef9a07f4ac39e45387b84dcef78832fe747c7022b7b339ba435",
+        "result.json": "9675b4d4be02b05522aa113077ea2868cc1c034bcfcb124d80f8f5fbd6dc1e80"
+      },
+      "release_outcome": {
+        "controls_valid": true,
+        "resolved": false
+      },
+      "selected_comparisons": [
+        {
+          "earlier_step": 4,
+          "later_step": 5,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 14,
+          "later_step": 15,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 18,
+          "later_step": 20,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 18,
+          "later_step": 27,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 28,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 29,
+          "later_step": 30,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 29,
+          "later_step": 32,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 39,
+          "later_step": 42,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 41,
+          "later_step": 44,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        }
+      ],
+      "missing_old_string_check": {
+        "requests": [
+          {
+            "step_id": 29,
+            "completion_tokens": 1780,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 30,
+            "completion_tokens": 171,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 32,
+            "completion_tokens": 252,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 33,
+            "completion_tokens": 165,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 34,
+            "completion_tokens": 220,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 35,
+            "completion_tokens": 134,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 36,
+            "completion_tokens": 129,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 37,
+            "completion_tokens": 197,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 40,
+            "completion_tokens": 189,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 43,
+            "completion_tokens": 249,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 45,
+            "completion_tokens": 231,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 46,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 47,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 48,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 49,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 50,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 51,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 52,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 53,
+            "completion_tokens": 289,
+            "explicit_finish_reason_present": false
+          }
+        ],
+        "count": 19,
+        "min_completion_tokens": 129,
+        "max_completion_tokens": 1780
+      }
+    },
+    {
+      "task_id": "rich_3278",
+      "run": "budgetfit",
+      "relative_path": "budgetfit/tasks/rich_3278",
+      "files_sha256": {
+        "trace.json": "d7c05662ecb8afc09041652f45cd0164e836cc64d907a8a6e1b68d2c1a90fe00",
+        "prediction.json": "5c71e9e531a004416fa60a20d75a6fe386e7e1675374a7ac9f976a44a924ab6d",
+        "result.json": "54f406e80f46a6fa7badb7a9be432ad4f97743c9156ec6847ec7ba29f25438c7"
+      },
+      "release_outcome": {
+        "controls_valid": true,
+        "resolved": false
+      },
+      "selected_comparisons": [
+        {
+          "earlier_step": 13,
+          "later_step": 14,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 15,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 16,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 17,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 18,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 19,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 13,
+          "later_step": 20,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false
+        },
+        {
+          "earlier_step": 8,
+          "later_step": 21,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": false
+        }
+      ],
+      "missing_old_string_check": {
+        "requests": [
+          {
+            "step_id": 13,
+            "completion_tokens": 322,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 14,
+            "completion_tokens": 223,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 15,
+            "completion_tokens": 117,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 16,
+            "completion_tokens": 159,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 17,
+            "completion_tokens": 160,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 18,
+            "completion_tokens": 366,
+            "explicit_finish_reason_present": false
+          },
+          {
+            "step_id": 19,
+            "completion_tokens": 155,
+            "explicit_finish_reason_present": false
+          }
+        ],
+        "count": 7,
+        "min_completion_tokens": 117,
+        "max_completion_tokens": 366
+      }
+    },
+    {
+      "task_id": "rich_3468",
+      "run": "budgetfit",
+      "relative_path": "budgetfit/tasks/rich_3468",
+      "files_sha256": {
+        "trace.json": "95125a37e4210da67d7f1db72a12069c0340ac68007e9c7a756854eb3d435b10",
+        "prediction.json": "144af4f8efbb8aec5e6d64170fa5c0c0bd33dd220b62fd9d17a657f9848fd07d",
+        "result.json": "d5f66d6761f2b03a464ce82aeaa2412b4a949afdc2d0a693e7a0e295cd188214"
+      },
+      "release_outcome": {
+        "controls_valid": true,
+        "resolved": false
+      },
+      "selected_comparisons": [
+        {
+          "earlier_step": 17,
+          "later_step": 20,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": false
+        },
+        {
+          "earlier_step": 23,
+          "later_step": 24,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true
+        },
+        {
+          "earlier_step": 21,
+          "later_step": 25,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Four previously reviewed failures only; no completed 10-15 trajectory extension.",
+    "Information novelty and reviewer-assessed utility are separate.",
+    "Agent messages establish stated intent, not correct diagnosis.",
+    "No rereading rate, outcome improvement or causal truncation claim.",
+    "No new aggregate overrides; prior 108-attempt totals remain unchanged.",
+    "Explicit finish reasons, separate reasoning-token counters and original pre-parse generations were not established."
+  ],
+  "performed": {
+    "selected_artifact_comparisons": true,
+    "trace_commands_executed": false,
+    "official_verifier_rerun": false,
+    "gpu_or_training_run": false,
+    "new_labels_applied_to_aggregate": false
+  },
+  "editorial_corrections": [
+    {
+      "task_id": "rich_3063",
+      "steps": [
+        14,
+        15
+      ],
+      "source_note": "Step 15 changed the request.",
+      "artifact_result": "Actual command and observation are unchanged; only the message expresses correction intent.",
+      "report_wording": "Step 6 corrected the read request; step 15 intended to correct but repeated the command."
+    },
+    {
+      "task_id": "rich_3468",
+      "steps": [
+        19
+      ],
+      "source_note": "Step 19 provided new context.",
+      "artifact_result": "Step 19 is an accepted editor call correcting indentation, not a read.",
+      "report_wording": "Accepted recovery edit changing source state."
+    }
+  ],
+  "reviewer_utility_judgments": [
+    {
+      "task_id": "fastapi_15800",
+      "steps": [
+        20,
+        23
+      ],
+      "judgment": "Useful/purposeful inspection according to reviewer, despite repeated returned content."
+    },
+    {
+      "task_id": "fastapi_15800",
+      "steps": [
+        24,
+        25
+      ],
+      "judgment": "Redundant according to reviewer."
+    },
+    {
+      "task_id": "fastapi_15800",
+      "steps": [
+        29
+      ],
+      "judgment": "Utility uncertain."
+    },
+    {
+      "task_id": "rich_3063",
+      "steps": [
+        20,
+        27,
+        28,
+        30,
+        31,
+        32,
+        42,
+        44
+      ],
+      "judgment": "No new observed information according to reviewer; this does not automatically determine utility."
+    },
+    {
+      "task_id": "rich_3278",
+      "steps": [
+        25
+      ],
+      "judgment": "Utility uncertain."
+    },
+    {
+      "task_id": "rich_3468",
+      "steps": [
+        20,
+        24,
+        25
+      ],
+      "judgment": "Confirmation purpose; necessity of step 20 remains uncertain."
+    }
+  ]
+}

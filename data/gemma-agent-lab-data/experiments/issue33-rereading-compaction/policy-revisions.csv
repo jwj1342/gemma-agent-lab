@@ -1,0 +1,4 @@
+task_id,run,step_id,historical_human_usefulness,previous_policy_version,current_policy_version,redundancy_assessment,redundancy_counted,effective_date,owner,basis
+fastapi_5624,run-s1,15,redundant,v1,v2,cross_compaction_reread,False,2026-11-25,liaodid,Owner-approved cross-compaction exemption; no new claim of usefulness or forgetting
+fastapi_5624,run-s2,20,redundant,v1,v2,cross_compaction_reread,False,2026-11-25,liaodid,Owner-approved cross-compaction exemption; no new claim of usefulness or forgetting
+fastapi_5624,run-s2,23,redundant,v1,v2,cross_compaction_reread,False,2026-11-25,liaodid,Owner-approved cross-compaction exemption; no new claim of usefulness or forgetting

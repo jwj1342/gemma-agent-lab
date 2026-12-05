@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "reviewer": "liaodid",
+  "review_confirmed_date": "2026-11-10",
+  "scope": "Ten-case selected-evidence qualitative human review; not exhaustive call labeling",
+  "cases": [
+    "fastapi_15800",
+    "rich_3063",
+    "rich_3278",
+    "rich_3468",
+    "fastapi_5624",
+    "fastapi_14306",
+    "fastapi_9425",
+    "rich_4076",
+    "rich_3471",
+    "rich_3506"
+  ],
+  "human_review_basis": "User confirmed completion; six case checkboxes and written judgments are present in the locally retained Chinese draft. Blank answers remain unresolved.",
+  "files_sha256": {
+    "reading-review.md": "e24ef3d58220af3f3effe382c74a307665c5c38c64c7d8d16bd0d61f15ee96be",
+    "audit-manifest.json": "12b52d309ac28fedcc98df40cb10392c790a79c994d5ac3f28ad7ec1d40906e8",
+    "issue14-progress-comment.md": "ab65952704dc1d75c6ed0fcfb4b8e686d0882f9ed94101c8c827657748c8894e",
+    "six-case-evidence.en.json": "ba4baceffe06cad77234d534aea6aa76587348bddd0736e018e911fc4db2758c"
+  },
+  "local_review_inputs_sha256": {
+    "reading-review-draft.zh-CN.md": "7efd35ad2c30242988cbf4689fb3e4376b6a88bae53f191a1064a398dd558a87",
+    "next-six-review-draft.zh-CN.md": "3bfd861c286f2d58f1333062a4dbb510e4e894b24bd71d4dfdb4fc70a6635e0f"
+  },
+  "unchanged_historical_evidence_status": true,
+  "no_replay": true,
+  "no_aggregate_relabeling": true
+}

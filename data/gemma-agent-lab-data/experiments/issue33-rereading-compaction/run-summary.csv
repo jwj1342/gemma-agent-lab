@@ -1,0 +1,10 @@
+task_id,run,resolved,recorded_tool_calls,charged_tool_calls,pre_source_write_calls,pre_source_write_reads,wholly_previous_reads,mixed_reads,new_range_reads,reads_crossing_token_drop,human_confirmation_reads,utility_unadjudicated_reads,human_redundant_other_calls,malformed_edit_requests,malformed_read_requests,lost_information,first_editor_request_step,first_source_write_call,first_source_write_step,source_write_kind,pre_editor_request_drop,pre_source_write_drop,drop_steps,patch_bytes,agent_seconds,inference_error,released_status,historical_human_redundant_reads_v1,counted_redundant_reads_v2,context_reacquisition_reads_v2,redundancy_policy_version
+rich_3063,run-s0,False,30,28,30,4,0,2,2,0,0,4,3,0,0,not_established,16,,,none,False,True,22,0,149.9161070480477,,empty_patch,0,0,0,v2
+rich_3063,run-s1,True,28,28,8,1,0,0,1,0,0,1,0,0,0,not_established,7,9,11,editor,False,False,"17,29",634,240.01316979294643,Agent exceeded session timeout (4.0 min),resolved,0,0,0,v2
+rich_3063,run-s2,True,29,28,21,8,1,0,7,0,1,7,0,0,0,not_established,24,22,24,editor,False,False,27,361,141.65548085107002,,resolved,0,0,0,v2
+fastapi_5624,run-s0,True,18,17,13,3,0,0,3,0,0,3,0,0,0,not_established,10,14,16,editor,False,True,15,726,120.15382817201316,,resolved,0,0,0,v2
+fastapi_5624,run-s1,True,28,28,17,6,2,0,4,2,1,4,0,0,0,not_established,20,18,20,editor,True,True,"13,26",747,240.00750992901158,Agent exceeded session timeout (4.0 min),resolved,1,0,2,v2
+fastapi_5624,run-s2,False,80,21,80,11,2,2,7,3,0,9,0,59,0,not_established,24,,,none,True,True,"17,46",0,150.2572658880381,Agent exceeded turns budget (80 turns),inference_error,2,0,3,v2
+rich_3506,run-s0,False,11,11,3,2,0,0,2,0,0,2,0,0,0,not_established,6,4,6,editor,False,False,"11,13",816,240.00216858100612,Agent exceeded session timeout (4.0 min),inference_error,0,0,0,v2
+rich_3506,run-s1,True,33,20,20,3,0,0,3,0,0,3,0,12,0,not_established,11,21,23,shell,True,True,11,362,196.70396926591638,,resolved,0,0,0,v2
+rich_3506,run-s2,False,13,12,6,3,0,0,3,0,0,3,1,0,0,not_established,9,7,9,editor,False,False,13,1197,213.8421300969785,,tests_failed,0,0,0,v2

@@ -1,0 +1,3 @@
+outcome,attempts,pre_source_write_calls,pre_source_write_reads,wholly_previous_reads,mixed_reads,new_range_reads,reads_crossing_token_drop,human_confirmation_reads,utility_unadjudicated_reads,human_redundant_other_calls,malformed_edit_requests,malformed_read_requests,attempts_with_pre_editor_request_drop,attempts_with_pre_source_write_drop,lost_information,historical_human_redundant_reads_v1,counted_redundant_reads_v2,context_reacquisition_reads_v2,redundancy_policy_version
+failure,4,119,20,2,4,14,3,0,18,4,59,0,1,2,not_established,2,0,3,v2
+success,5,79,21,3,0,18,2,2,18,0,12,0,2,3,not_established,1,0,2,v2

@@ -1,0 +1,10 @@
+task_id,run,resolved,drop_steps,drop_count,first_any_editor_request_step,first_any_accepted_editor_step,first_confirmed_source_write_step,source_write_kind,pre_any_editor_request_drop,pre_any_accepted_editor_drop,pre_confirmed_source_write_drop,drop_at_first_request,original_scope
+rich_3063,run-s0,False,22,1,16,,,none,False,True,True,False,nine approved r4 attempts; not the full cohort
+rich_3063,run-s1,True,"17,29",2,7,11,11,editor,False,False,False,False,nine approved r4 attempts; not the full cohort
+rich_3063,run-s2,True,27,1,24,24,24,editor,False,False,False,False,nine approved r4 attempts; not the full cohort
+fastapi_5624,run-s0,True,15,1,10,16,16,editor,False,True,True,False,nine approved r4 attempts; not the full cohort
+fastapi_5624,run-s1,True,"13,26",2,20,20,20,editor,True,True,True,False,nine approved r4 attempts; not the full cohort
+fastapi_5624,run-s2,False,"17,46",2,24,,,none,True,True,True,False,nine approved r4 attempts; not the full cohort
+rich_3506,run-s0,False,"11,13",2,6,6,6,editor,False,False,False,False,nine approved r4 attempts; not the full cohort
+rich_3506,run-s1,True,11,1,11,,23,shell,True,True,True,True,nine approved r4 attempts; not the full cohort
+rich_3506,run-s2,False,13,1,9,9,9,editor,False,False,False,False,nine approved r4 attempts; not the full cohort

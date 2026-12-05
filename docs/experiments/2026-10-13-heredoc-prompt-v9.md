@@ -204,13 +204,13 @@ reported.
 ## Artifacts and next step
 
 - **Artifact access:** The five raw inference traces behind the smoke results
-  are archived in the private team data repository
-  [`jwj1342/gemma-agent-lab-data`](https://github.com/jwj1342/gemma-agent-lab-data)
-  under `experiments/heredoc-fix-v9-v29/`. Its README lists each trace's
+  are archived in
+  [`data/gemma-agent-lab-data/experiments/heredoc-fix-v9-v29/`](../../data/gemma-agent-lab-data/experiments/heredoc-fix-v9-v29/README.md),
+  moved there from the former team data repository. Its README lists each trace's
   kernel, task, status, runtime, outcome and SHA256. The exploratory pre-v9
   traces behind the transport counts and the scratch notes remain local.
 - **Summary and hashes:** This report is the team-visible compact summary; the
-  raw v9 traces are in the data repository rather than in this repository.
+  raw v9 traces are in the folder above.
 - **Training:** Not applicable; no weights, optimizer state, or adapter were
   changed.
 - **Conclusion:** v9 demonstrated a viable end-to-end repair path on three

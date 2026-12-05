@@ -1,0 +1,2771 @@
+{
+  "status": "AI-prepared factual extraction and review proposals; no new human confirmation",
+  "source_release": "kaggle-l4-r5",
+  "run": "budgetfit",
+  "scope": "Six additional failure cases; no replay, official verifier rerun or model execution. No new aggregate labels applied.",
+  "observation_comparison": "Exact decoded observation equality except budget_warning. This is not a semantic usefulness label.",
+  "sampling_sha256": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+  "summary_sha256": "08e1c7d467925106f071ef19b171fce2f75bcac13dbaa2f8bb78c41248b54c11",
+  "cases": [
+    {
+      "task_id": "fastapi_5624",
+      "source_path": "budgetfit/tasks/fastapi_5624",
+      "source_sha256": {
+        "trace": "70ba9f73a9df0a10a0bec1ca863b12caada0fd74bf89955f579e8c21ecff5315",
+        "prediction": "471999f9fe0b2d27185f81429344b35458a2a62c72768fce61d00308ca0a1bf8",
+        "result": "c3a9c2232129828ff057fbf10ab95fe825d98d9cc656db1d382b26b1597f2927"
+      },
+      "recorded_invocations": 30,
+      "harness_tool_calls": 28,
+      "agent_seconds": 170.2830048119995,
+      "summary_outcome": {
+        "task_id": "fastapi_5624",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 170.2830048119995,
+        "tool_calls": 28,
+        "error": "Agent exceeded tool call budget (28 calls)"
+      },
+      "tool_counts": {
+        "run_command": 10,
+        "read_file": 19,
+        "edit_file": 1
+      },
+      "first_accepted_diff": null,
+      "final_patch_utf8_bytes": 0,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "7cd30aa57a97954f4c7ace3316bbd6eb60de1c3531e2720220bfa699ee5d94bb",
+          "observation_sha256": "414e59cc62fbb5d6cb656fb6cc2c30fa74c17fc25142efc78285ff0682afa5d8",
+          "elapsed_s": 6.016706228256226,
+          "completion_tokens": 142,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "read_file",
+          "arguments_sha256": "a735ebcb9467a30283125553fc6652bd27d7ca75f22e9cfc3f8a0e8b5cf5f9ab",
+          "observation_sha256": "0b24d003da0b75c35e88dbf13c48e5422bf40ea347621f550c77c8ea88cb19e9",
+          "elapsed_s": 10.272907018661499,
+          "completion_tokens": 145,
+          "read_returned": {
+            "filepath": "fastapi/security/oauth2.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "run_command",
+          "arguments_sha256": "a16b1062203626447e88cbc816a58dd53d36e82304a82bc7638946b899777bca",
+          "observation_sha256": "f85cf13829aa666858af301cbd5a33e03587ba202cbe2c5522d7145f446773e8",
+          "elapsed_s": 14.484803199768066,
+          "completion_tokens": 118,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "read_file",
+          "arguments_sha256": "acda849e473bcff2a810b6f0415f5471822d4ad56c00e749a5741a72b3b8684e",
+          "observation_sha256": "3fbab89451a09cdb2bc0df5b290d1178714835a6ed7374b8c139219c22f175eb",
+          "elapsed_s": 16.384602069854736,
+          "completion_tokens": 66,
+          "read_returned": {
+            "filepath": "fastapi/security/oauth2.py",
+            "start_line": 412,
+            "end_line": 500,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "run_command",
+          "arguments_sha256": "2183102a00625f62c593f62ba9a4efd80bc9de1e7d3cb74cefbfd6310c203f1f",
+          "observation_sha256": "b83800e4f6730bcb053e16dba69a5bb3e8ff82f6035a3d66bb1cb9c625f6c226",
+          "elapsed_s": 20.40523409843445,
+          "completion_tokens": 125,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "read_file",
+          "arguments_sha256": "40db34b1135c04c8487b82bcf934df36582555e759b9d82508368698e33312c9",
+          "observation_sha256": "cf377ff373fa9af6d7f15bab4ecc8805b05d914d46e540af9000cbc8e006b336",
+          "elapsed_s": 21.68795156478882,
+          "completion_tokens": 42,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "run_command",
+          "arguments_sha256": "f04ed166a7b9a9b2ffe7c05e2e51cd5de4466b6a36b881652c0f1cedeb0ac6be",
+          "observation_sha256": "c15c262cd00e8bcf3430fccf7fb9c9c4bbe5aaf49d0a6c62966d13dfa4f926d5",
+          "elapsed_s": 24.02266216278076,
+          "completion_tokens": 53,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "read_file",
+          "arguments_sha256": "05d74516bae51a2339d0515bd6372689355af757108a2f67444bc139f4d9a1b7",
+          "observation_sha256": "b99f50e209521b4023867c8f54a6a71ed4aa63c320ebba76fe4ea2afaf55d9ae",
+          "elapsed_s": 25.90171480178833,
+          "completion_tokens": 63,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 2301,
+            "end_line": 2320,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "read_file",
+          "arguments_sha256": "67014ae1de317636477ec3a363172c016093d000d22a7b0855e26feeba0ceab1",
+          "observation_sha256": "242f780bab320c73261e6f8cf679b8a947cee3624721d6d136f1b6f297e63093",
+          "elapsed_s": 28.640565395355225,
+          "completion_tokens": 89,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 2321,
+            "end_line": 2330,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 12,
+          "call_index": 10,
+          "tool": "read_file",
+          "arguments_sha256": "a22592c556c447a4932caf397e188fe8c1b5625d36ae5e5862a9ac8cdbb9b802",
+          "observation_sha256": "691993b3d952478d7c264de40a748ebc93f7d17c5704c44ecb625e64edb9bd70",
+          "elapsed_s": 30.376713514328003,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 2331,
+            "end_line": 2350,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 13,
+          "call_index": 11,
+          "tool": "read_file",
+          "arguments_sha256": "b20b63d3fd456cded6ee394eb0403c26231a436a0038f756e250b4f0996f958a",
+          "observation_sha256": "b544a9abde362bdb1e6cdc5ce74f2881a05a22015b3278ed10d55a92aad4b9d5",
+          "elapsed_s": 32.03624629974365,
+          "completion_tokens": 49,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 2351,
+            "end_line": 2370,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 14,
+          "call_index": 12,
+          "tool": "read_file",
+          "arguments_sha256": "849d75c182361a85d6c2ee286dd3ce58d4e584f79b25f2c311f6afd4566839d8",
+          "observation_sha256": "5a019eaad843a30c20ff13a936042c8749430cfc3a7868510f959ec61d944ff9",
+          "elapsed_s": 34.15217351913452,
+          "completion_tokens": 65,
+          "read_returned": {
+            "filepath": "fastapi/param_functions.py",
+            "start_line": 2371,
+            "end_line": 2381,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 15,
+          "call_index": 13,
+          "tool": "read_file",
+          "arguments_sha256": "eb3b6a199bc964c7e3cfb7ae55b5d4d9adbf613861b17a57ceecfc9f565a6e8f",
+          "observation_sha256": "b7983f79e21d2b20d1ec1bf8f8783cf81b345e06088968bf8fcf3c6e7ad98d5d",
+          "elapsed_s": 36.202348947525024,
+          "completion_tokens": 64,
+          "read_returned": {
+            "filepath": "fastapi/params.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 16,
+          "call_index": 14,
+          "tool": "run_command",
+          "arguments_sha256": "2664cd02349bb4b6145ad844cee37fe399b80c381a03103080494a0db4258312",
+          "observation_sha256": "1580b8d43c946ea7108b0d9742e393c6eb20ecf20f3260d38aaebd21b2d44c1c",
+          "elapsed_s": 38.71721076965332,
+          "completion_tokens": 47,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 17,
+          "call_index": 15,
+          "tool": "run_command",
+          "arguments_sha256": "17ee1977f6b20a297001c38f13d1f01cd7bef4b6ca2ff184a5edefa23e66993b",
+          "observation_sha256": "cb2f5522039fe81ec62cd584ff308b6f5295c190df6bf471133f49172c538da5",
+          "elapsed_s": 40.26850867271423,
+          "completion_tokens": 49,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 18,
+          "call_index": 16,
+          "tool": "read_file",
+          "arguments_sha256": "d8754c06e2d23023a200f9cb05aad18a86858a18a94fe66eb1bfce4eaa276af2",
+          "observation_sha256": "afcbe46f02a88d0994e0d48aeddb2d4cfaedd6279b2c28b88b1fa5dcdb69f181",
+          "elapsed_s": 42.135432958602905,
+          "completion_tokens": 61,
+          "read_returned": {
+            "filepath": "fastapi/params.py",
+            "start_line": 766,
+            "end_line": 774,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 19,
+          "call_index": 17,
+          "tool": "run_command",
+          "arguments_sha256": "3d3dee7081ab7f6190c89ba85dea289e1f31823743584fa75becbb4d7624c9de",
+          "observation_sha256": "83e130137d7cb5a92f921af78f31dcfa73e677d9bc5537254539caa1888f8685",
+          "elapsed_s": 45.586440086364746,
+          "completion_tokens": 113,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 20,
+          "call_index": 18,
+          "tool": "read_file",
+          "arguments_sha256": "4f52b535382be9c0ec27036dd62762f8ea80e49118920c0d8b6e2820cc3bbb7c",
+          "observation_sha256": "a18c4ca3a51e1f046478cbc29ffa2684cbfd40302124aa20d31b15122ea63816",
+          "elapsed_s": 49.23687529563904,
+          "completion_tokens": 120,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 110,
+            "end_line": 150,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 21,
+          "call_index": 19,
+          "tool": "read_file",
+          "arguments_sha256": "c01e448c630016db5805abaa2a95269b0f7af378a56d83833f32cb199f1cac44",
+          "observation_sha256": "50caa1fee668ed7211cb3c1c59eeb28df6d6caa08fa9213a04e59a463adf1550",
+          "elapsed_s": 51.1285183429718,
+          "completion_tokens": 50,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 670,
+            "end_line": 710,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 22,
+          "call_index": 20,
+          "tool": "run_command",
+          "arguments_sha256": "0100a08a2132d1ea232cf650dc232b03e72df2d09c359b66b69f025747d118b9",
+          "observation_sha256": "5d99d44c185a6a5860727494c56163110f372fe973bb43e17d4096c9fcc6abc4",
+          "elapsed_s": 61.961286306381226,
+          "completion_tokens": 358,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 23,
+          "call_index": 21,
+          "tool": "read_file",
+          "arguments_sha256": "153d5af047d2ba1187fc45aefd8c9605391150b4eaa5d046c084b2db01337283",
+          "observation_sha256": "3f376ab2d10e3a002d04a7424dac4da0eb75a38f03f8cbcba2288c8f363b6f06",
+          "elapsed_s": 63.667271852493286,
+          "completion_tokens": 53,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 230,
+            "end_line": 260,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 24,
+          "call_index": 22,
+          "tool": "run_command",
+          "arguments_sha256": "164094f855d9a99342068acf4beb68c83dac655d905caaf5766f8f64b2c1d8c9",
+          "observation_sha256": "3b10599689308e72c5658a5257537e24ecd699a1b81cc9b5fedb87f7715c8a5a",
+          "elapsed_s": 65.64236998558044,
+          "completion_tokens": 53,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 25,
+          "call_index": 23,
+          "tool": "read_file",
+          "arguments_sha256": "9c466d9521f772973dcc65f8e0defbda1ef7a5c0186758a880020c18f1199ffa",
+          "observation_sha256": "7d1b709607173646e31b341f9b16a248c54b9beb9e9db4908f28c1aad33f92fe",
+          "elapsed_s": 86.69972133636475,
+          "completion_tokens": 51,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 342,
+            "end_line": 400,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 26,
+          "call_index": 24,
+          "tool": "read_file",
+          "arguments_sha256": "0a52be7a700e53ddaf5cc70674cb1886b8cfbb0e61382c3b4bf71f83182e0a23",
+          "observation_sha256": "d0512e709fe82675829bf8ec750a7b62ff18f7984a27be20aa0a8e0dcd36c6da",
+          "elapsed_s": 89.5180926322937,
+          "completion_tokens": 85,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 401,
+            "end_line": 460,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 27,
+          "call_index": 25,
+          "tool": "read_file",
+          "arguments_sha256": "c2c3419cf25783bad162818a35a8d0daa49372bf770c20d9e00422aef5d06294",
+          "observation_sha256": "66e026bf0fabe8018700ec85ddff72bb60b46de5fa2ae141ad8b01e78a84f4e7",
+          "elapsed_s": 95.03946256637573,
+          "completion_tokens": 183,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 461,
+            "end_line": 500,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 28,
+          "call_index": 26,
+          "tool": "read_file",
+          "arguments_sha256": "f07ccea9882870797f4578c9354fda92dd35ab425c44df7c981f6feef9b96d43",
+          "observation_sha256": "ddc8c8106126827d7daafef86de72a422446ef631721018c948aa02e977ec819",
+          "elapsed_s": 98.48216223716736,
+          "completion_tokens": 109,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 501,
+            "end_line": 550,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 29,
+          "call_index": 27,
+          "tool": "read_file",
+          "arguments_sha256": "c9388d1dee8519e9ab9b67c0c64657b1daaaff50f8e8e1a54a5f18f1df375644",
+          "observation_sha256": "f3ca5f15d3777b0078a1f8e7115548b80fe29f95364043414cf3d201c297601c",
+          "elapsed_s": 102.04041624069214,
+          "completion_tokens": 110,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 261,
+            "end_line": 300,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 30,
+          "call_index": 28,
+          "tool": "run_command",
+          "arguments_sha256": "f77a71883e824d3f29f6f8af5772b43c48238c7d0a85c147d92338b428f2993a",
+          "observation_sha256": "8369577dd419075ac762c16dad4a6056ab064957ba13054e203028d171226fa4",
+          "elapsed_s": 119.70284962654114,
+          "completion_tokens": 620,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 31,
+          "call_index": 29,
+          "tool": "read_file",
+          "arguments_sha256": "e1346f8758210241a8cd8eca1023ff59a3dac6d6bdaf8de46161fd9d044357cf",
+          "observation_sha256": "165b42cac90799ec6ee3e9abadba52defd82afb4f8a37723e1135ab31563bef0",
+          "elapsed_s": 122.74213171005249,
+          "completion_tokens": 101,
+          "read_returned": {},
+          "status": "error",
+          "error_type": "BudgetExceeded"
+        },
+        {
+          "step_id": 32,
+          "call_index": 30,
+          "tool": "edit_file",
+          "arguments_sha256": "a1d6703371748ae506c94cab2de14a0e53f990483613ea70b0d161489e72030e",
+          "observation_sha256": "165b42cac90799ec6ee3e9abadba52defd82afb4f8a37723e1135ab31563bef0",
+          "elapsed_s": 164.0506362915039,
+          "completion_tokens": 1465,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "BudgetExceeded"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "fastapi_5624-1",
+          "earlier_step": 10,
+          "later_step": 11,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Adjacent new lines, not a repeated range.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_5624-2",
+          "earlier_step": 23,
+          "later_step": 29,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Different ranges of the same function; saying again does not establish repetition.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_5624-3",
+          "earlier_step": 20,
+          "later_step": 31,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Previously read range requested, but budget rejection returned no source.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_5624-4",
+          "earlier_step": 29,
+          "later_step": 30,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Search consolidates previously read locations; also compare step 20.",
+          "human_reviewed": false
+        }
+      ]
+    },
+    {
+      "task_id": "fastapi_14306",
+      "source_path": "budgetfit/tasks/fastapi_14306",
+      "source_sha256": {
+        "trace": "71695fdece58978e375a35a78e617a74605f9d49d28e790a277b04d0f07a2ba0",
+        "prediction": "a613d06203551bb0d2776fe92fc8e2024360d6362261914559c7f38dee3a75cc",
+        "result": "fe50753856f9e1c067ff83ace9b5fa53bc81d0168cacfabf2e53671be7cf5f34"
+      },
+      "recorded_invocations": 31,
+      "harness_tool_calls": 28,
+      "agent_seconds": 288.2960919729994,
+      "summary_outcome": {
+        "task_id": "fastapi_14306",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 288.2960919729994,
+        "tool_calls": 28,
+        "error": null
+      },
+      "tool_counts": {
+        "run_command": 13,
+        "read_file": 16,
+        "submit_patch": 2
+      },
+      "first_accepted_diff": null,
+      "final_patch_utf8_bytes": 0,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "0ffaef5991defb52a5465507ca6e92a1310e23786eeddaa6d960a4a84f760927",
+          "observation_sha256": "12957c52dd5b6f191c00a5ea74ebb85213b0a01463b81d5abb6253d2d248c4ce",
+          "elapsed_s": 8.478668451309204,
+          "completion_tokens": 208,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "read_file",
+          "arguments_sha256": "1513d64c9d42da33eda5c47ac2cb8d0ca4de79e41abb9933cf9d99ba4454c3be",
+          "observation_sha256": "103dec2907358598b496f940f7d65fec71d29ca35085d0944d71eea629a2c3db",
+          "elapsed_s": 9.843876123428345,
+          "completion_tokens": 46,
+          "read_returned": {
+            "filepath": "fastapi/exceptions.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "read_file",
+          "arguments_sha256": "bdac60e087baed6bcf3a9a5c2afc440a0629a1dc4aa32fa152efefa218df439a",
+          "observation_sha256": "995d9fd2796c25f04f15938f60a30b54261275b72486d299b2f9dd9096e9c6bb",
+          "elapsed_s": 12.471785306930542,
+          "completion_tokens": 64,
+          "read_returned": {
+            "filepath": "fastapi/exceptions.py",
+            "start_line": 151,
+            "end_line": 184,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "run_command",
+          "arguments_sha256": "f316a0f1ccfc27aa86ca4a0b8b78c2765ef430dbde77d6e4a193b854482a7517",
+          "observation_sha256": "4255ebee175b49d1a5821767e5836d240fdc62782be026fbff686f12ea2973ca",
+          "elapsed_s": 20.44456195831299,
+          "completion_tokens": 280,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "run_command",
+          "arguments_sha256": "7d639588003993ce62a29e4e9f233033057750c4bd065a129ba6bc0f32128baf",
+          "observation_sha256": "86fa4a75033cfe0adb10871449d5e016d2d864cf9a9c87243c6b2b1702f00d0b",
+          "elapsed_s": 22.5001163482666,
+          "completion_tokens": 65,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "read_file",
+          "arguments_sha256": "8265c0febc2438b108f60f7a76e858c599f174a52bdaef89be3b1bd0eb460b0a",
+          "observation_sha256": "4d7290fe03e5a725181f986b1023f6427beeb0f53968fa7f66b6d1fb98d4c974",
+          "elapsed_s": 25.538357734680176,
+          "completion_tokens": 104,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 230,
+            "end_line": 260,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "read_file",
+          "arguments_sha256": "ecd60128cc23baad7e63eff34b3e7d84275d13da17b001b1de2130c3d62dd2d7",
+          "observation_sha256": "2ccfc9825c4624ff0db499f0038b9c2a85caca5da6c1cef393f0464f08ca0eb7",
+          "elapsed_s": 27.439090728759766,
+          "completion_tokens": 57,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 330,
+            "end_line": 360,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "read_file",
+          "arguments_sha256": "5fa7e502397ef772a6da2b90a03f0412ec983dd273293824ac44a2b180971835",
+          "observation_sha256": "e8924f6e6168398105935c4a8ae72488d2bdc59443583ea9a51471f7906e5698",
+          "elapsed_s": 29.120168447494507,
+          "completion_tokens": 48,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 410,
+            "end_line": 435,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "read_file",
+          "arguments_sha256": "b06fd6de13af1da18d2a6da28bd26651ce3a5fb361ae54a24bb77e537f0c7317",
+          "observation_sha256": "919451098fbdc6809c1ae21a49ec39b1f60e150e8390f4e05c95fd33def7a9da",
+          "elapsed_s": 30.9107506275177,
+          "completion_tokens": 53,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 440,
+            "end_line": 470,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 12,
+          "call_index": 10,
+          "tool": "run_command",
+          "arguments_sha256": "31e7c07f3a0690bae9abd210018edfe22dfff57ef1ab562ef30f9b05fce0da9f",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 35.132803440093994,
+          "completion_tokens": 138,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 13,
+          "call_index": 11,
+          "tool": "run_command",
+          "arguments_sha256": "0672257726e9e52a5715d08fdf04337e1edeea11eba8efd683510b11c4cf74fb",
+          "observation_sha256": "730d7a9ca57a04e69c0277a753d125c62a947ffa7074717e1d9bdf3110cd379b",
+          "elapsed_s": 36.70341682434082,
+          "completion_tokens": 51,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 14,
+          "call_index": 12,
+          "tool": "read_file",
+          "arguments_sha256": "97100889408a83db21f0faad38e215f23c45bb7a6a8ace875e0648233d5e6206",
+          "observation_sha256": "12621cfa89b9827b838884e6058f18febd2ec5252cff9bc9a904b6d06c9fdff5",
+          "elapsed_s": 38.323954820632935,
+          "completion_tokens": 48,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/models.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 15,
+          "call_index": 13,
+          "tool": "read_file",
+          "arguments_sha256": "a2a0b2885d955893f854f37efbe57f1bcc29c781c6f197d3b1a11639d6a260ba",
+          "observation_sha256": "d9d2c4814396d0f36ba235a847bc116056dda281ed63e6958246a4b7663bcab9",
+          "elapsed_s": 47.044437646865845,
+          "completion_tokens": 258,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 300,
+            "end_line": 350,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 16,
+          "call_index": 14,
+          "tool": "run_command",
+          "arguments_sha256": "6b58d30b059bf97cb57aff41ab70e2204d0e9be7540523545aaefd2ff193d5d6",
+          "observation_sha256": "add9fe278e6c3bbd74a1db5c747581819d8af77a0b9f3c3c2b06068df65e1b8f",
+          "elapsed_s": 50.73544216156006,
+          "completion_tokens": 109,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 17,
+          "call_index": 15,
+          "tool": "read_file",
+          "arguments_sha256": "5f347123c84b0f3d86fe35c38680b76ee956fb901d0faea249ada73438a4956f",
+          "observation_sha256": "9f1d2d700ccefd9ab63f0b8dcfd83f362cb2414a4fede1cbb5bb62bf84502f0f",
+          "elapsed_s": 52.30657768249512,
+          "completion_tokens": 50,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 290,
+            "end_line": 310,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 18,
+          "call_index": 16,
+          "tool": "read_file",
+          "arguments_sha256": "42b5d850bbb9b485f722a878a1686ee413379268bf7c42b78bde1f69592b2cdb",
+          "observation_sha256": "45ae8f6e20a88e8241a0db9a530d486951610a09bc34fd05190762548ab1b4ba",
+          "elapsed_s": 54.105942487716675,
+          "completion_tokens": 49,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 270,
+            "end_line": 290,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 19,
+          "call_index": 17,
+          "tool": "run_command",
+          "arguments_sha256": "748e3e0a38bdda4c2b358aee7a8b9abfad5545d9f2c6b395a917e5e0cc67d3f9",
+          "observation_sha256": "7343b301ee537b76613ffbc8e54432e0caa3d9db295865c852ab35a75c46927e",
+          "elapsed_s": 56.75113892555237,
+          "completion_tokens": 82,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 20,
+          "call_index": 18,
+          "tool": "run_command",
+          "arguments_sha256": "628e70eb62597805e622a1c5c48bfa9f659888b2230bc44a971fbd1618d61292",
+          "observation_sha256": "49c2c57c71844c7ad17a72b63c464a60839bab1e1a254b8e99df2e55ed178d1a",
+          "elapsed_s": 58.5122766494751,
+          "completion_tokens": 55,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 21,
+          "call_index": 19,
+          "tool": "read_file",
+          "arguments_sha256": "4bc1bbbcb628d6f7a3dd0dc2e93f90f3e24c0dce7059a43394120a2d33c58097",
+          "observation_sha256": "0cadee3456aaeaa9d874198611a1f289b79868d1bb9e7fd4ca22e16e4faa5806",
+          "elapsed_s": 60.361395597457886,
+          "completion_tokens": 58,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 640,
+            "end_line": 660,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 22,
+          "call_index": 20,
+          "tool": "read_file",
+          "arguments_sha256": "d7ce7480b17a1803889c6ba7d65de021074f80915a8bafac2ffc5a6aecca9da5",
+          "observation_sha256": "25765e20a2f53f9d82a8fff5f2961d7bcdd885045f88fa233b0a997ce2af5d5c",
+          "elapsed_s": 87.47998237609863,
+          "completion_tokens": 928,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 500,
+            "end_line": 520,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 23,
+          "call_index": 21,
+          "tool": "run_command",
+          "arguments_sha256": "0d60733aa4dd7bb563119a9c0cf233594923881798272868ee0349ee34aead90",
+          "observation_sha256": "6549ff98a8ae5569c6d50bdea6f595ebe6859cf8590d2d6734b6d8ed19e77041",
+          "elapsed_s": 93.17504000663757,
+          "completion_tokens": 184,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 24,
+          "call_index": 22,
+          "tool": "run_command",
+          "arguments_sha256": "a6635d44393284bec02829a40f5ac516a70c94800221fbfcc3d836392e002dbf",
+          "observation_sha256": "e8bffcacc0465b34f525a7ba9b8405d82e93b808d8ebbc75620d67563b7bfd3b",
+          "elapsed_s": 125.94354772567749,
+          "completion_tokens": 254,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 25,
+          "call_index": 23,
+          "tool": "read_file",
+          "arguments_sha256": "81a963f35c8db3f10bc2d3616c7de181da5d149da2d66f2c7e5441941106749b",
+          "observation_sha256": "52d4581dfdf3e24b563bf8cd5b0de5b894c6805d9b32a4c9f103b2a2d0b151ec",
+          "elapsed_s": 127.54248666763306,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 289,
+            "end_line": 310,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 26,
+          "call_index": 24,
+          "tool": "run_command",
+          "arguments_sha256": "1fd96129db294f094249574b1510037d7e8608f1b251c5fb16571a29615f1b8f",
+          "observation_sha256": "c0d23b60adbc37b3250e4fbe8d5b5930b3eecb18b81392c0b995c00a8b37b7d4",
+          "elapsed_s": 141.92481565475464,
+          "completion_tokens": 516,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 27,
+          "call_index": 25,
+          "tool": "read_file",
+          "arguments_sha256": "1513d64c9d42da33eda5c47ac2cb8d0ca4de79e41abb9933cf9d99ba4454c3be",
+          "observation_sha256": "479f97e8cdc16c862f835afb65d17c64e46ea0e2416a5e068768d336dbf5334a",
+          "elapsed_s": 144.7860243320465,
+          "completion_tokens": 98,
+          "read_returned": {
+            "filepath": "fastapi/exceptions.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 28,
+          "call_index": 26,
+          "tool": "read_file",
+          "arguments_sha256": "bdac60e087baed6bcf3a9a5c2afc440a0629a1dc4aa32fa152efefa218df439a",
+          "observation_sha256": "f4a04626d9da7b06cf32cccf803dc0e3d27ec42f65a59849a11d943aba15d71e",
+          "elapsed_s": 147.02456879615784,
+          "completion_tokens": 47,
+          "read_returned": {
+            "filepath": "fastapi/exceptions.py",
+            "start_line": 151,
+            "end_line": 184,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 29,
+          "call_index": 27,
+          "tool": "read_file",
+          "arguments_sha256": "cf597a9b41ee9929eba5df3a26a836db8e8930ff845cbe7728862ca49aa852c4",
+          "observation_sha256": "c1001fbe7cb3a30288aa343e8fccf07a629ba21dab5e40ae0e4603f4b2f89ded",
+          "elapsed_s": 162.25518441200256,
+          "completion_tokens": 534,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 1,
+            "end_line": 30,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 30,
+          "call_index": 28,
+          "tool": "run_command",
+          "arguments_sha256": "7915581d027702660241c6cb4dd375558305484b1379417ea0ddcdbab0e7aeca",
+          "observation_sha256": "3098d92c0d8b5194a6eba361e52a2918913a8316356a8d4b48fa2b9655bbf50e",
+          "elapsed_s": 236.71822953224182,
+          "completion_tokens": 2621,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 31,
+          "call_index": 29,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "2f52821e12cd5c3dbc36244269785e850ff6a776de404428f462749805828c24",
+          "elapsed_s": 242.03850197792053,
+          "completion_tokens": 146,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 32,
+          "call_index": 30,
+          "tool": "run_command",
+          "arguments_sha256": "688b5627e8db04eb7907bb688e6b7cfc3b8393910f49f99ffe569721dd3ce095",
+          "observation_sha256": "165b42cac90799ec6ee3e9abadba52defd82afb4f8a37723e1135ab31563bef0",
+          "elapsed_s": 283.717990398407,
+          "completion_tokens": 1460,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "BudgetExceeded"
+        },
+        {
+          "step_id": 33,
+          "call_index": 31,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "2f52821e12cd5c3dbc36244269785e850ff6a776de404428f462749805828c24",
+          "elapsed_s": 285.6797425746918,
+          "completion_tokens": 32,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "fastapi_14306-1",
+          "earlier_step": 4,
+          "later_step": 27,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Identical arguments and opening 150 lines; usefulness of pre-edit confirmation requires review.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_14306-2",
+          "earlier_step": 5,
+          "later_step": 28,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Identical arguments and remaining file content.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_14306-3",
+          "earlier_step": 7,
+          "later_step": 26,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Different expressions, identical location information.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_14306-4",
+          "earlier_step": 17,
+          "later_step": 25,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Also compare step 18; the entire step-25 range was already read.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_14306-5",
+          "earlier_step": 30,
+          "later_step": 32,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Different shell-write attempts; distinguish execution error from budget rejection.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_14306-6",
+          "earlier_step": 31,
+          "later_step": 33,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Repeated empty submissions with no evidence of a successful intervening edit.",
+          "human_reviewed": false
+        }
+      ]
+    },
+    {
+      "task_id": "fastapi_9425",
+      "source_path": "budgetfit/tasks/fastapi_9425",
+      "source_sha256": {
+        "trace": "2e32c7d9eeb475ebaf5d0632edaf60125d68f8c1170a2e5e394d231b240e1c8f",
+        "prediction": "6b2574d295836e6556dd5632edda6ce3e44346b6e9f09932ccef6b0a51e938d5",
+        "result": "d1ca34481c0f4a98ce2770a4f16d6d0378b81ddc155f006b9f7dbbc33b528cd8"
+      },
+      "recorded_invocations": 32,
+      "harness_tool_calls": 28,
+      "agent_seconds": 224.79736302499987,
+      "summary_outcome": {
+        "task_id": "fastapi_9425",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 224.79736302499987,
+        "tool_calls": 28,
+        "error": null
+      },
+      "tool_counts": {
+        "run_command": 18,
+        "read_file": 10,
+        "edit_file": 2,
+        "submit_patch": 2
+      },
+      "first_accepted_diff": null,
+      "final_patch_utf8_bytes": 0,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "db7cd9d6efa84e6499c9477c0e5dfba4332a9f9f486d3a64085de31466eead3c",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 6.006350517272949,
+          "completion_tokens": 146,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "run_command",
+          "arguments_sha256": "06dd332c7d7da17e695d2cbfb56b13abdb52a583bdb3cc17e901ce4ccc1d4cfd",
+          "observation_sha256": "31151bc1f29f22995016f44bc80fed153f37d8029de376caf344971a662653fd",
+          "elapsed_s": 9.385032653808594,
+          "completion_tokens": 123,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "run_command",
+          "arguments_sha256": "c7d3d9347e341e965846f6f819442658b207bd1176a528feea6432dd925e1709",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 12.348927021026611,
+          "completion_tokens": 96,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "run_command",
+          "arguments_sha256": "382a2dce0c6b9d28d1127fc82b2efe2128a79d32a6b1b8990f17b6b8f3a03bd0",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 13.884779691696167,
+          "completion_tokens": 53,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "read_file",
+          "arguments_sha256": "882d64dbe413d61a268a1485884d7fa79c2c4fbe8447b44667212188967e63ce",
+          "observation_sha256": "d4dbaab4bfaddf7a41465dd2ad6c5853dcd4159c7566836fb191c89d90765983",
+          "elapsed_s": 16.47390079498291,
+          "completion_tokens": 92,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "run_command",
+          "arguments_sha256": "7292e87b0a0989340a762189b96d8dad76309dc0f0add3a2e495a81d12fb68f1",
+          "observation_sha256": "96885c0c389257843c78eed9ab0b06260aae2766cd4807ea032906f58cda3164",
+          "elapsed_s": 19.008808612823486,
+          "completion_tokens": 59,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "read_file",
+          "arguments_sha256": "d8f7a388580f78ef3f7f745f89c0b031db4129145ebea749993b116bcd80ba8c",
+          "observation_sha256": "765dd38bfc2be44062c015456c99dcfb51b586a16d8c678c0e1e892c2c853490",
+          "elapsed_s": 21.249495029449463,
+          "completion_tokens": 76,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "run_command",
+          "arguments_sha256": "908e15ab73416b868435fcb041a476dc6eb5caf19d63fbd7a66f0fee6db7b8f4",
+          "observation_sha256": "2ab2a6d174c4fa1b4d1513c039967ae643d526e2c0a702f654f5b1da4fe855a4",
+          "elapsed_s": 24.004427671432495,
+          "completion_tokens": 63,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "read_file",
+          "arguments_sha256": "59bf2463f6e7feca86a7d430b3a46d2100c728419014bc5ab35b4096aa8e8ae5",
+          "observation_sha256": "d49ae869d5e2afc1b5f060c94fc089b11c34c87d186eb13f4d3f546b35246915",
+          "elapsed_s": 25.787885427474976,
+          "completion_tokens": 59,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 260,
+            "end_line": 300,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 12,
+          "call_index": 10,
+          "tool": "run_command",
+          "arguments_sha256": "c7ca62a827d9455c3b64f0a86905af7effb16b6b8149c68d8df8f0daee06640e",
+          "observation_sha256": "2544c16af854cfd10bc9f7a82b45c7b7afa745f60d8de84dc24a026e5ed5e6c2",
+          "elapsed_s": 28.03758955001831,
+          "completion_tokens": 65,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 13,
+          "call_index": 11,
+          "tool": "read_file",
+          "arguments_sha256": "84048f326e11b3d2b6b84dde1bc47799e01d4fbe72f01799db6561685ebb13af",
+          "observation_sha256": "23f58eeb2ca727f5c22739e69a7e8a8710238ad27e4d4b5b41ba9ddbd1778924",
+          "elapsed_s": 29.699415922164917,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 253,
+            "end_line": 260,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 14,
+          "call_index": 12,
+          "tool": "read_file",
+          "arguments_sha256": "510865c7e06f8e395d2b17c81e52047ba5fd261b4535f93f5b10f0986d13c983",
+          "observation_sha256": "d837dc59c24c4c62b7876f6611d1f8e16d234597095f8d78170137c5d62c9bab",
+          "elapsed_s": 37.52248525619507,
+          "completion_tokens": 271,
+          "read_returned": {
+            "filepath": "fastapi/_compat.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 15,
+          "call_index": 13,
+          "tool": "run_command",
+          "arguments_sha256": "c781ae8a0452871835fb004e613a57053af7fa6a31525bfa51e0b38601b3666f",
+          "observation_sha256": "7069b1c976148404a3ad6e0dbfbb2fcda398272f99288508ff16ae83451fe990",
+          "elapsed_s": 48.51312756538391,
+          "completion_tokens": 349,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 16,
+          "call_index": 14,
+          "tool": "run_command",
+          "arguments_sha256": "dfcfe6cfd3c70dd7d6bdedd0bd9dbc3003700d4330d0c10d218b45c896ceb29d",
+          "observation_sha256": "263a67a53405b89a227f6342a82b39eb9ec5bcefe59648f28da2f7a6695f6179",
+          "elapsed_s": 54.09768009185791,
+          "completion_tokens": 189,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 17,
+          "call_index": 15,
+          "tool": "run_command",
+          "arguments_sha256": "94b6f201515da30b70100d161cb5b276a5024e37ae78d2043f772adcd523e671",
+          "observation_sha256": "1f4de8c190ffb9efb094d3e9aa149fbfcaf0263faf4575dba75202f3953b4137",
+          "elapsed_s": 57.323522090911865,
+          "completion_tokens": 99,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 18,
+          "call_index": 16,
+          "tool": "run_command",
+          "arguments_sha256": "f192db99f37404850ae5a6301fdc97227a927cef57dd060f26186abbbe32059d",
+          "observation_sha256": "7cc75e46e133e7011ac2e82f9b53f85e5701fde0e02be6ce9a10208664d32272",
+          "elapsed_s": 60.12225866317749,
+          "completion_tokens": 86,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 19,
+          "call_index": 17,
+          "tool": "run_command",
+          "arguments_sha256": "a0d65a6b9accc7cdbc7abfa1c9f44c07917367ebaefa0adcac904c17e2c689c3",
+          "observation_sha256": "91a8988df09af00ef10b97eabbf0d2260384c6aabc391d0910c890608cbf608a",
+          "elapsed_s": 66.56433582305908,
+          "completion_tokens": 200,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 20,
+          "call_index": 18,
+          "tool": "read_file",
+          "arguments_sha256": "6bb80d84a51248ac2b33496f60a34708cc958953c9f7393a1cb1636cc722fc1f",
+          "observation_sha256": "e73f79c3d38e1f20812f28a914bb9e77d8e5d1d78d8d687608a6ef4476e51e62",
+          "elapsed_s": 68.41619229316711,
+          "completion_tokens": 60,
+          "read_returned": {
+            "filepath": "fastapi/routing.py",
+            "start_line": 450,
+            "end_line": 500,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 21,
+          "call_index": 19,
+          "tool": "run_command",
+          "arguments_sha256": "03580354ff61473c29ddfca4b836fcb258d134d6617a1d490c79dad3734af524",
+          "observation_sha256": "c5e586148da5b403e0980ceabcd9ace71eb1c9bd78724a73e674caac8800b44d",
+          "elapsed_s": 79.87248229980469,
+          "completion_tokens": 376,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 22,
+          "call_index": 20,
+          "tool": "run_command",
+          "arguments_sha256": "164094f855d9a99342068acf4beb68c83dac655d905caaf5766f8f64b2c1d8c9",
+          "observation_sha256": "33cf15499ca99c270f8cdbda604ac9738411ac44b2fe0daf5dbfe4d3e92c04e4",
+          "elapsed_s": 97.39924263954163,
+          "completion_tokens": 584,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 23,
+          "call_index": 21,
+          "tool": "read_file",
+          "arguments_sha256": "369cfc56620da0632a011a49a5968ca5bc19c8e2de53b0ff86754f2013fbc0fe",
+          "observation_sha256": "0da8e729d123c14044c8020142665913415bf263a68e7e7be9e3e667e68cf33e",
+          "elapsed_s": 99.08120393753052,
+          "completion_tokens": 51,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 354,
+            "end_line": 400,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 24,
+          "call_index": 22,
+          "tool": "read_file",
+          "arguments_sha256": "ed09ee7338ec3f195ee1b40450a378da4a4007d9bd132abbdcff6376a54bca7f",
+          "observation_sha256": "2da33c7d767452125c9cce1690e0fdd7318920a31e0dd0eba0ee3f3f58ba0918",
+          "elapsed_s": 101.93736338615417,
+          "completion_tokens": 81,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 270,
+            "end_line": 320,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 25,
+          "call_index": 23,
+          "tool": "run_command",
+          "arguments_sha256": "7267e0863fa5f27ac01d3f212e275d6c33d3ee54149e7e633f73ff435c0f9bff",
+          "observation_sha256": "c3e36a44855d82578b67608596fb674342c07fb9f3e27f818716f8276574fdc2",
+          "elapsed_s": 131.82272481918335,
+          "completion_tokens": 84,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 26,
+          "call_index": 24,
+          "tool": "read_file",
+          "arguments_sha256": "8aa429328cf9778e095130b6d83aecfe63500edf594a333dbcaa9a5a6c3c8313",
+          "observation_sha256": "7d68c707c96508d70f428a51c65b22427d1418cafcaa08e3c19e8722a6343816",
+          "elapsed_s": 133.4296634197235,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 237,
+            "end_line": 260,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 27,
+          "call_index": 25,
+          "tool": "run_command",
+          "arguments_sha256": "09011a2a152df3c50218d66332bdfd8d7c3d0841dc6d8489dbf2405b9748a505",
+          "observation_sha256": "e1c07df0273a40100d82aae94212d0203442180a58ab022b843ec261719ed9b6",
+          "elapsed_s": 143.14142680168152,
+          "completion_tokens": 348,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 28,
+          "call_index": 26,
+          "tool": "read_file",
+          "arguments_sha256": "1a04f1dc5b059b54af14e40bac482f6056067be500eaf97717f55d4893d62271",
+          "observation_sha256": "b2ead6e243ad11059dd1b80d497fb568e173a3e29a69d96fcb1f5c9c9eec8fad",
+          "elapsed_s": 144.9266393184662,
+          "completion_tokens": 60,
+          "read_returned": {
+            "filepath": "fastapi/dependencies/utils.py",
+            "start_line": 323,
+            "end_line": 350,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 29,
+          "call_index": 27,
+          "tool": "run_command",
+          "arguments_sha256": "d452802d5adef7e65ede54d8b1578f66d328c72da890f9be37ec16c7c4fb925f",
+          "observation_sha256": "b6580f270e61ed65405ed355d53ffb3dd0480f107c8da1b4eed9680fa0b7c0b0",
+          "elapsed_s": 147.35555839538574,
+          "completion_tokens": 76,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 30,
+          "call_index": 28,
+          "tool": "run_command",
+          "arguments_sha256": "deb5a5571bdd44f910f7b5906c5e0226b66e359c5f8c0fcbe6989cf0ea647ff2",
+          "observation_sha256": "9d54be29cc1fddd813f5a0dee1d133c8f38680f7bc15ef378e2ba2ed55465170",
+          "elapsed_s": 150.95399403572083,
+          "completion_tokens": 126,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 31,
+          "call_index": 29,
+          "tool": "edit_file",
+          "arguments_sha256": "72ca0d3921c767c722b01e634f7076f0276dc547ce99c8487c5a3024f2a48636",
+          "observation_sha256": "165b42cac90799ec6ee3e9abadba52defd82afb4f8a37723e1135ab31563bef0",
+          "elapsed_s": 187.49614691734314,
+          "completion_tokens": 1317,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "BudgetExceeded"
+        },
+        {
+          "step_id": 32,
+          "call_index": 30,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "2f52821e12cd5c3dbc36244269785e850ff6a776de404428f462749805828c24",
+          "elapsed_s": 212.45362973213196,
+          "completion_tokens": 885,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 33,
+          "call_index": 31,
+          "tool": "edit_file",
+          "arguments_sha256": "72ca0d3921c767c722b01e634f7076f0276dc547ce99c8487c5a3024f2a48636",
+          "observation_sha256": "165b42cac90799ec6ee3e9abadba52defd82afb4f8a37723e1135ab31563bef0",
+          "elapsed_s": 221.29012441635132,
+          "completion_tokens": 311,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "BudgetExceeded"
+        },
+        {
+          "step_id": 34,
+          "call_index": 32,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "2f52821e12cd5c3dbc36244269785e850ff6a776de404428f462749805828c24",
+          "elapsed_s": 223.14918613433838,
+          "completion_tokens": 58,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "fastapi_9425-1",
+          "earlier_step": 5,
+          "later_step": 6,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Different search tool, same no-match result.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-2",
+          "earlier_step": 16,
+          "later_step": 17,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Simplified script still has escaping errors; arguments are not identical.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-3",
+          "earlier_step": 17,
+          "later_step": 18,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Corrected expression obtains behavioral evidence.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-4",
+          "earlier_step": 11,
+          "later_step": 24,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Returned ranges contain both overlap and new lines.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-5",
+          "earlier_step": 13,
+          "later_step": 26,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Additional caller context with retained overlap.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-6",
+          "earlier_step": 29,
+          "later_step": 30,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Expanded search scope with no match; a different request.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-7",
+          "earlier_step": 31,
+          "later_step": 33,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Same edit request and budget rejection.",
+          "human_reviewed": false
+        },
+        {
+          "id": "fastapi_9425-8",
+          "earlier_step": 32,
+          "later_step": 34,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Two empty patch submissions.",
+          "human_reviewed": false
+        }
+      ]
+    },
+    {
+      "task_id": "rich_4076",
+      "source_path": "budgetfit/tasks/rich_4076",
+      "source_sha256": {
+        "trace": "120376a4bd325eb672b075c7ea3fb98342e02be05de459dade21fab71b047f39",
+        "prediction": "27102027264d52c9037cb7825ae8cc1d3a747b3adbdcee5abd3b635d595066d6",
+        "result": "2087a84769ea2248f3a73d77b1f7034a72df25ea9b3b5b66a487c5624e0d7102"
+      },
+      "recorded_invocations": 29,
+      "harness_tool_calls": 28,
+      "agent_seconds": 280.42722502900006,
+      "summary_outcome": {
+        "task_id": "rich_4076",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 280.42722502900006,
+        "tool_calls": 28,
+        "error": null
+      },
+      "tool_counts": {
+        "run_command": 16,
+        "read_file": 10,
+        "write_file": 1,
+        "edit_file": 1,
+        "submit_patch": 1
+      },
+      "first_accepted_diff": {
+        "call_index": 27,
+        "step_id": 31,
+        "tool": "edit_file"
+      },
+      "final_patch_utf8_bytes": 451,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "c150f65ae4faa13d52013ef641669308270dd73756debdca4432df508fbb4b32",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 8.998839855194092,
+          "completion_tokens": 256,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "run_command",
+          "arguments_sha256": "598fdbaa62c4e21329a2e356c8e0baaa5abacc07f684925b23df8453fccd058c",
+          "observation_sha256": "87734730199f1d083dd0ce7fffef5696ff1b1de6dbc8c243a84d906bbcaa0afc",
+          "elapsed_s": 10.61060905456543,
+          "completion_tokens": 56,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "run_command",
+          "arguments_sha256": "de689ee4a223aa774bf4a73bf9833ff57d8e9f854eae5f28fd456a34f3bda0ea",
+          "observation_sha256": "86ffe55455cfd8b074e20db5bef50669242388b4a5ebb09ca4f60031422f2763",
+          "elapsed_s": 16.053170919418335,
+          "completion_tokens": 189,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "read_file",
+          "arguments_sha256": "06806f3bf5c2195b56bd8f5f3e0bee4adddbf9f0bc0be694e89820ed7324c9b5",
+          "observation_sha256": "afc6114d66c52ec628be0d63ad73e25d0c89a3b325fe37989acd699aa43d1b6e",
+          "elapsed_s": 18.97871208190918,
+          "completion_tokens": 101,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "read_file",
+          "arguments_sha256": "bcfbda0b22d624335f7519a9c888619cd499d16fa49d697ef2e6e5f32ffce4d6",
+          "observation_sha256": "afc6114d66c52ec628be0d63ad73e25d0c89a3b325fe37989acd699aa43d1b6e",
+          "elapsed_s": 21.502809047698975,
+          "completion_tokens": 58,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "read_file",
+          "arguments_sha256": "113064878d7ecb23390d212c1de4041dd18e713522f110235d471a9ba7661adf",
+          "observation_sha256": "06d0d95654bbbe1582bbfe71cac6c7538cad86568adc5688542b9ed4e5db6495",
+          "elapsed_s": 26.84998846054077,
+          "completion_tokens": 157,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 151,
+            "end_line": 300,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "run_command",
+          "arguments_sha256": "50c2590deca9aacd5ad0f37c2410392e49befb94d4e9a40f7b7cbdd4f1528c9e",
+          "observation_sha256": "4f297a42fdc8fbeea4b7a43250c1d2366e115c7b158b495c22ae9bcfc8f5ab63",
+          "elapsed_s": 30.34392285346985,
+          "completion_tokens": 77,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "read_file",
+          "arguments_sha256": "1db091fab5d5cd170c59ffe452d58f522037e967c92850b6231a4762e722096d",
+          "observation_sha256": "70ccd37f536f4e7305d6b21ac57597ac506bafb56c9eee397a78ed334235af7b",
+          "elapsed_s": 32.07862830162048,
+          "completion_tokens": 57,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 304,
+            "end_line": 400,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "run_command",
+          "arguments_sha256": "f7b5bf27fa3a0e35f9963089361c7d396cdfdc12a64dd9f953e8366ff20c4a91",
+          "observation_sha256": "5d95ec90ca01e8e2f14a46636b49737b403699e029fb8e37bc22a04e26892ed4",
+          "elapsed_s": 34.61018490791321,
+          "completion_tokens": 55,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 12,
+          "call_index": 10,
+          "tool": "read_file",
+          "arguments_sha256": "d9d1d2a01c21a57ccb22d1a2b1882b3664a7485b937162323a4e9cb441fc5554",
+          "observation_sha256": "ed2541a4ab3994038c33611537d739cea099c9f0f45dfe1d00ee612ed0979edc",
+          "elapsed_s": 36.16192674636841,
+          "completion_tokens": 50,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 878,
+            "end_line": 1016,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 13,
+          "call_index": 11,
+          "tool": "run_command",
+          "arguments_sha256": "445827f7b6c079d273b8624a1da3fa7741367886fbddeb202ca9dd8fb1a8c848",
+          "observation_sha256": "72791ee7d399324a5e3fa486e88593e0b89a69102a7480f9452a928cb3b56a16",
+          "elapsed_s": 39.08201026916504,
+          "completion_tokens": 62,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 14,
+          "call_index": 12,
+          "tool": "read_file",
+          "arguments_sha256": "0f454d539dc5f646c5eecd65d2e70cb1d592d164eccfa250a74a5df306612137",
+          "observation_sha256": "29b1eb76741cda0c009797538f75168eff9aca138dcda90641f6997ea472f96a",
+          "elapsed_s": 40.75079345703125,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 409,
+            "end_line": 558,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 15,
+          "call_index": 13,
+          "tool": "run_command",
+          "arguments_sha256": "7429f67c8019718745969cad4085d174f8eed0dd14e7fcff3cac15216d668d6f",
+          "observation_sha256": "ed8b22d12cf69017a5e01060918180270d6e43ed4880d7b45078ebf8f84080d8",
+          "elapsed_s": 45.43921113014221,
+          "completion_tokens": 119,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 18,
+          "call_index": 14,
+          "tool": "read_file",
+          "arguments_sha256": "a47102edf29856bfb6d6e8bf281bda5b59ec63b50812ee9932635a376ba96b84",
+          "observation_sha256": "0f1a7bc3f476b7251797ea0ec40aeeaf6bf89e9e43ce34587614864de4190b03",
+          "elapsed_s": 74.9832124710083,
+          "completion_tokens": 121,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 580,
+            "end_line": 729,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 19,
+          "call_index": 15,
+          "tool": "read_file",
+          "arguments_sha256": "0b39988d478a5d50d2769c8f3d118bec72f9c22903a53a74f5df7411bb8ff670",
+          "observation_sha256": "afc6114d66c52ec628be0d63ad73e25d0c89a3b325fe37989acd699aa43d1b6e",
+          "elapsed_s": 77.63956308364868,
+          "completion_tokens": 58,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 20,
+          "call_index": 16,
+          "tool": "read_file",
+          "arguments_sha256": "809ff16d6b957775ae6643f54d65224b9f2eeacea36223d419474009d3bf3570",
+          "observation_sha256": "19e35808a707f1e50df160db14b5f8788530180aa7927a01371417106da9a6f9",
+          "elapsed_s": 83.37139892578125,
+          "completion_tokens": 172,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 730,
+            "end_line": 850,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 21,
+          "call_index": 17,
+          "tool": "read_file",
+          "arguments_sha256": "cbea2bfeed828fee3c9dab01cc803bd19926696b224cf6881b9cfcb10bb92935",
+          "observation_sha256": "844418d21fd728d873331aa19499cbaf69dcdec5186124c85d44e4689e836fed",
+          "elapsed_s": 86.09036898612976,
+          "completion_tokens": 62,
+          "read_returned": {
+            "filepath": "rich/pretty.py",
+            "start_line": 851,
+            "end_line": 950,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 22,
+          "call_index": 18,
+          "tool": "run_command",
+          "arguments_sha256": "f1f22e0290ac5c2c4e070cfafd8aaf1c0d077f02715c80be26a3fb98d4abf6f8",
+          "observation_sha256": "24cd59490239630c5e522351a20e4264f7170ae09bf274ba286e59469a616df4",
+          "elapsed_s": 101.02825808525085,
+          "completion_tokens": 496,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 23,
+          "call_index": 19,
+          "tool": "run_command",
+          "arguments_sha256": "2a579e5758a928c6db2a256325e1db0ebc52e92b940f93ff2fe5516bd543ce86",
+          "observation_sha256": "02ac8418fdf1862213a6eebb8b0b74e88af5fd892f0bdccbebfa4944fe45e92e",
+          "elapsed_s": 104.59172868728638,
+          "completion_tokens": 113,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 24,
+          "call_index": 20,
+          "tool": "run_command",
+          "arguments_sha256": "2ef20b11bc164c1726d57988696f7c032d9a4688d29efef76ddbc2ca4f7aaaaf",
+          "observation_sha256": "4caa720c13030eaad5660dc925568a0a35bf4c50b94b9f66f11d1634ec8ca5a1",
+          "elapsed_s": 134.3136100769043,
+          "completion_tokens": 1032,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 25,
+          "call_index": 21,
+          "tool": "run_command",
+          "arguments_sha256": "61483301ad679e937ac7d31523d9acf00c8f180f841f1a89feab1a25941846bd",
+          "observation_sha256": "efbc83229d60727e0938e38c4049d06aebb79b5f94f59ee9cebed7b76113b2d1",
+          "elapsed_s": 136.57829451560974,
+          "completion_tokens": 66,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 26,
+          "call_index": 22,
+          "tool": "run_command",
+          "arguments_sha256": "6c6419c3a44a80d398ffab64cf6de16d3ead02db37c40787d4a85fff048082cc",
+          "observation_sha256": "d8f45d645a42b6758ba169a5a680b714fe0af936909a4027f4ba9f7cec76ce92",
+          "elapsed_s": 142.41875791549683,
+          "completion_tokens": 194,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 27,
+          "call_index": 23,
+          "tool": "write_file",
+          "arguments_sha256": "49c5570e956b990ad620595bc9af2aaa4a4b15df55801dd47979caedb4dacdf7",
+          "observation_sha256": "56d6ae5481e8bda94671e8a3b70994878b57e7cf638ebfdb07ea6a0523454bb9",
+          "elapsed_s": 145.67916131019592,
+          "completion_tokens": 99,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "FileWriteError"
+        },
+        {
+          "step_id": 28,
+          "call_index": 24,
+          "tool": "run_command",
+          "arguments_sha256": "d63fd70941e066d57b0f011d3d2d9392a8f90bfea85be9098da9f9db0bc52191",
+          "observation_sha256": "5216b28c1cad74ea6cc07571d880dd65c57b00eb00004b90eb7b7871e3642ff5",
+          "elapsed_s": 150.07460641860962,
+          "completion_tokens": 147,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 29,
+          "call_index": 25,
+          "tool": "run_command",
+          "arguments_sha256": "dba5b807c697da20abffe4ddac184f6c8d4d48e3af0a4cfd7bee0c585c2fa452",
+          "observation_sha256": "3c9a45d06361652046f2e7aed80f55ebe6562992107d5fe72fed7a16d5959921",
+          "elapsed_s": 184.11617469787598,
+          "completion_tokens": 1173,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 30,
+          "call_index": 26,
+          "tool": "run_command",
+          "arguments_sha256": "e57ddd2f4a6ebd10e9d36d53351084482a089ea4757cbd4fd84cce516e9a4bff",
+          "observation_sha256": "8c87d0ae647896b343663ec5d8498762b2aa61781c92d4ad1f846bc4097304cd",
+          "elapsed_s": 189.1585681438446,
+          "completion_tokens": 153,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 31,
+          "call_index": 27,
+          "tool": "edit_file",
+          "arguments_sha256": "b6545ea83f65dc3b1736b531fa813812f351bb47d8693d2b25837a50b93861e0",
+          "observation_sha256": "ab771401e5da6bf571f133c273fdb3e6e339de72a455243dfddaca0500980906",
+          "elapsed_s": 270.73741006851196,
+          "completion_tokens": 2148,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 32,
+          "call_index": 28,
+          "tool": "run_command",
+          "arguments_sha256": "f3f800d9227a9d1b3fb9649cf495211125bcf9246aad2472ca86392e79f7d618",
+          "observation_sha256": "25dcc75ac0d24396a47465e0313c3028281b6223de7a03905a4d8ec0de3ce3e9",
+          "elapsed_s": 273.5669858455658,
+          "completion_tokens": 91,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 33,
+          "call_index": 29,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "005a2053b81204aacc8cd7d35e5cb6afb9d24b004590d7d6054f7c879ddbb738",
+          "elapsed_s": 276.5443778038025,
+          "completion_tokens": 95,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "rich_4076-1",
+          "earlier_step": 6,
+          "later_step": 7,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Malformed start_line key unintentionally returns old content.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-2",
+          "earlier_step": 6,
+          "later_step": 19,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "The same key error again returns old content.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-3",
+          "earlier_step": 7,
+          "later_step": 8,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Corrected arguments obtain a new range.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-4",
+          "earlier_step": 19,
+          "later_step": 20,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Second argument correction obtains a new range.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-5",
+          "earlier_step": 12,
+          "later_step": 21,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Mixed new and old ranges.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-6",
+          "earlier_step": 24,
+          "later_step": 26,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Similar syntax failures but different commands.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-7",
+          "earlier_step": 25,
+          "later_step": 28,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Changed expression produces a different result.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-8",
+          "earlier_step": 29,
+          "later_step": 30,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Different boundary inputs; probe reliability needs inspection.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_4076-9",
+          "earlier_step": 22,
+          "later_step": 32,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Different APIs before and after editing; step 32 fails before testing the target behavior.",
+          "human_reviewed": false
+        }
+      ],
+      "non_invoked_tool_like_message": {
+        "step_id": 16,
+        "tool_calls_present": false,
+        "next_harness_event": "continuation_nudge"
+      }
+    },
+    {
+      "task_id": "rich_3471",
+      "source_path": "budgetfit/tasks/rich_3471",
+      "source_sha256": {
+        "trace": "be50b6d24e1b42241692d37d81824c7fdb9c97fbc85fc18e5da79fe179272c72",
+        "prediction": "8a9970c70a088fde64ba362a8b568652dc05798a96723c8d62252a2232df17b0",
+        "result": "e6d7741febff3792f3590b99d25c9f2132d149528eed1122a644a36bc8928e77"
+      },
+      "recorded_invocations": 26,
+      "harness_tool_calls": 25,
+      "agent_seconds": 347.142442501,
+      "summary_outcome": {
+        "task_id": "rich_3471",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 347.142442501,
+        "tool_calls": 25,
+        "error": null
+      },
+      "tool_counts": {
+        "run_command": 15,
+        "read_file": 9,
+        "edit_file": 1,
+        "submit_patch": 1
+      },
+      "first_accepted_diff": {
+        "call_index": 23,
+        "step_id": 25,
+        "tool": "edit_file"
+      },
+      "final_patch_utf8_bytes": 759,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "20439718af0798875dac98885effd609b6d3b170a565497cd81d98c03a5ce97b",
+          "observation_sha256": "5f94a4486daa9b3037f95f62248f89c0eee0d80d57d9f38d0eda4f7ce3581f02",
+          "elapsed_s": 4.560904026031494,
+          "completion_tokens": 102,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "read_file",
+          "arguments_sha256": "7c09dca987b3719a9acab75d5fe6e94a09e3fca5d78e39384559de4aac07f35b",
+          "observation_sha256": "bf589fc9ada4a207ba16aab0df1c0128c4e3f1901c9d4c838148fd3a41c56979",
+          "elapsed_s": 6.636030197143555,
+          "completion_tokens": 70,
+          "read_returned": {
+            "filepath": "rich/text.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "run_command",
+          "arguments_sha256": "eff930328633ce0ecb7102473346fd42b3ab8736a13856c058a529b9009af1bb",
+          "observation_sha256": "466ab3c729273b866bad9edadfc61026d17ebf677a1acbf60ee2955a86d06a90",
+          "elapsed_s": 9.03116512298584,
+          "completion_tokens": 52,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "read_file",
+          "arguments_sha256": "6b89b49290ebe05050ea2cefe4b298b0a92a433c48752f15993cc42cb4d8be44",
+          "observation_sha256": "b4c018a49e71a43a52472fe0f9957fd7375ca601c2bac2f8898230f4423e7d10",
+          "elapsed_s": 10.595231294631958,
+          "completion_tokens": 54,
+          "read_returned": {
+            "filepath": "rich/text.py",
+            "start_line": 1028,
+            "end_line": 1060,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "read_file",
+          "arguments_sha256": "1ba8e2fc4314bbcbe9b71c5c82228d91db23df9f93fe00200506c580189177e6",
+          "observation_sha256": "9cac246feb20690ba6a17e28dffe9c0d5ab693566480f55807a927fa0bfba11a",
+          "elapsed_s": 18.931731462478638,
+          "completion_tokens": 294,
+          "read_returned": {
+            "filepath": "rich/text.py",
+            "start_line": 151,
+            "end_line": 200,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "read_file",
+          "arguments_sha256": "a2dfdb86309970346679f1d4450589b3b3d7a4c8237b8b619c96a7a6f2aff6b6",
+          "observation_sha256": "f2899524a22792f3dc69f75e5b09bd552cb65efed4ec9dcead6eeebf3b6df51c",
+          "elapsed_s": 32.56076526641846,
+          "completion_tokens": 473,
+          "read_returned": {
+            "filepath": "rich/syntax.py",
+            "start_line": 350,
+            "end_line": 400,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "run_command",
+          "arguments_sha256": "2f33868e749c6e0b8f2988cae27f1cee5c7d42d929b21aaa02776fe56ded0d68",
+          "observation_sha256": "c00c8eae232508a35253ed7b93d6153bd365ba08c5ab132f3e13dcc854a6d7ec",
+          "elapsed_s": 34.75533318519592,
+          "completion_tokens": 61,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "read_file",
+          "arguments_sha256": "4884cb88a66afbf3d8d33cda8f6c9303ab6e597756e4dc7ed1535a71a5e9312b",
+          "observation_sha256": "a87ce8772abb2eac4af5b757953ef76cfc706d0f6d9b8fd74b78e83322a20436",
+          "elapsed_s": 36.5022349357605,
+          "completion_tokens": 58,
+          "read_returned": {
+            "filepath": "rich/syntax.py",
+            "start_line": 510,
+            "end_line": 530,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "run_command",
+          "arguments_sha256": "33312c0b1772d522f373c50339c990d3e7c689b4376bfa83a78c89238196c8f1",
+          "observation_sha256": "df8c73ac41edf7adb1295a951bf6f2d2725847bddaca3846bce3c0f26b05543b",
+          "elapsed_s": 78.3281512260437,
+          "completion_tokens": 1474,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 12,
+          "call_index": 10,
+          "tool": "run_command",
+          "arguments_sha256": "3ece08fc35ac47039ba7ca0c241d731fb00842b684f2421a46cde842cf7a9ebb",
+          "observation_sha256": "619b383d7200be389f4f9165e9261edc6ee13d8ed116797cce901651fffd2975",
+          "elapsed_s": 80.46230053901672,
+          "completion_tokens": 65,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 13,
+          "call_index": 11,
+          "tool": "run_command",
+          "arguments_sha256": "e1873e517010a950e82754046cc3f297c92def6b00b0c877d965fbff16d4aa51",
+          "observation_sha256": "15841f879031f40c956ced63bb9ac1f799581e873a91d75279d4340087334ae2",
+          "elapsed_s": 83.55035352706909,
+          "completion_tokens": 94,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 14,
+          "call_index": 12,
+          "tool": "run_command",
+          "arguments_sha256": "39ba346116df5843c92a0062f1976cd0e13c62bf7657a1cf19de5c1db2b4a36d",
+          "observation_sha256": "22ed3d8ee06583e1aaf5888a8e84f1dd88cbd353170f14f403c7d1f063bc2617",
+          "elapsed_s": 95.24194765090942,
+          "completion_tokens": 395,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 15,
+          "call_index": 13,
+          "tool": "read_file",
+          "arguments_sha256": "90a2d881d9e6bc92d4ce3fcd82cd317bb5979346fd95b06a3767d3d64eae5966",
+          "observation_sha256": "d8b0c0c7a5c84e59ba361b8df5da4138b1bc73e9512173966c257ffb5ca01afe",
+          "elapsed_s": 96.85419702529907,
+          "completion_tokens": 52,
+          "read_returned": {
+            "filepath": "rich/syntax.py",
+            "start_line": 480,
+            "end_line": 510,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 16,
+          "call_index": 14,
+          "tool": "run_command",
+          "arguments_sha256": "20439718af0798875dac98885effd609b6d3b170a565497cd81d98c03a5ce97b",
+          "observation_sha256": "19603f998cea55e351369f22227a9516865974cf386b30a503edf9cc00405675",
+          "elapsed_s": 106.82175970077515,
+          "completion_tokens": 335,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 17,
+          "call_index": 15,
+          "tool": "run_command",
+          "arguments_sha256": "809db270905c4f22bfd2a7970c73a19e8f37f2f113e963784bea6ecde92c6f3b",
+          "observation_sha256": "bdd8d752ef7c0a98c40536de397d27e8922899bb1c0547f5139508d07de72fac",
+          "elapsed_s": 130.35459184646606,
+          "completion_tokens": 812,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 18,
+          "call_index": 16,
+          "tool": "read_file",
+          "arguments_sha256": "eed9d9617a2e41c0b0fc1772ea71ab31a59ccc12040da8b52201e8b0d136db3e",
+          "observation_sha256": "8837728864b5839ec19ba2b7b9f70821ad15b7860ff3572dca690059fa970cb9",
+          "elapsed_s": 131.84121131896973,
+          "completion_tokens": 47,
+          "read_returned": {
+            "filepath": "rich/text.py",
+            "start_line": 962,
+            "end_line": 980,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 19,
+          "call_index": 17,
+          "tool": "read_file",
+          "arguments_sha256": "1577753549a15d83ba337091a59362301bbb4c5044f3b18a9d74ac494557d2d4",
+          "observation_sha256": "794565c48c12a7f0e7451066aec8d7ab8ec6460109816de6f961d5b2fff3d3ef",
+          "elapsed_s": 133.57972764968872,
+          "completion_tokens": 50,
+          "read_returned": {
+            "filepath": "rich/text.py",
+            "start_line": 981,
+            "end_line": 1020,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 20,
+          "call_index": 18,
+          "tool": "run_command",
+          "arguments_sha256": "84ebe66555a42ca6ca0747f124d33a048d017323cd54142d0c55b08b3173b751",
+          "observation_sha256": "651fe7042b279a7ce06161788922c087092feaaf378928526660ddba96c1e44b",
+          "elapsed_s": 167.1573622226715,
+          "completion_tokens": 1145,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 21,
+          "call_index": 19,
+          "tool": "run_command",
+          "arguments_sha256": "46b39c077372c5c469af82ba0cc4c3215f6bce0271e137a044759e70eb4c908a",
+          "observation_sha256": "c2a94fede315138f4fd1748a3a15e4da7829b62c155a40dbf1fbcbe9b353f5c8",
+          "elapsed_s": 168.69472980499268,
+          "completion_tokens": 47,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 22,
+          "call_index": 20,
+          "tool": "run_command",
+          "arguments_sha256": "2f33868e749c6e0b8f2988cae27f1cee5c7d42d929b21aaa02776fe56ded0d68",
+          "observation_sha256": "0af7ca86d554b2e802f8a54343d1714b04dc025a1bf93589955d520434bafb70",
+          "elapsed_s": 190.68243646621704,
+          "completion_tokens": 69,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 23,
+          "call_index": 21,
+          "tool": "read_file",
+          "arguments_sha256": "4884cb88a66afbf3d8d33cda8f6c9303ab6e597756e4dc7ed1535a71a5e9312b",
+          "observation_sha256": "9cf0c2a55bc2913a0443afbe154847d6312bf1c8ece861d81c500263a10150f7",
+          "elapsed_s": 192.4178807735443,
+          "completion_tokens": 59,
+          "read_returned": {
+            "filepath": "rich/syntax.py",
+            "start_line": 510,
+            "end_line": 530,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 24,
+          "call_index": 22,
+          "tool": "run_command",
+          "arguments_sha256": "a9345e99c3bed9ec4df689c9de4a4163e989dc8bb22445b00587f8073a33125d",
+          "observation_sha256": "7207d853d5f586062129b5d2bf444249d7886d677c46521adf81cd6e13559910",
+          "elapsed_s": 207.57754778862,
+          "completion_tokens": 549,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        },
+        {
+          "step_id": 25,
+          "call_index": 23,
+          "tool": "edit_file",
+          "arguments_sha256": "75b668e08a277260be07159dde0eff63a1f7a7a8345126446c4f8a8d4b2232c0",
+          "observation_sha256": "0f522cc4b1a63ee956eccb4783a95514bea44c24d31c18dbb55e770cab061eed",
+          "elapsed_s": 334.6532349586487,
+          "completion_tokens": 4534,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 26,
+          "call_index": 24,
+          "tool": "run_command",
+          "arguments_sha256": "a9345e99c3bed9ec4df689c9de4a4163e989dc8bb22445b00587f8073a33125d",
+          "observation_sha256": "f0e327e67c0bb588714790437f41ad3c3d430823a4390f42d6cca91cb82b2df3",
+          "elapsed_s": 336.58347845077515,
+          "completion_tokens": 47,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 27,
+          "call_index": 25,
+          "tool": "run_command",
+          "arguments_sha256": "a45b8c9a5f272f8bebaebd5ee61309f04a7ce4be877789a0ded5e01d477be0e7",
+          "observation_sha256": "b92aa767422bb5bbd4b61533e9b9f5dbef699fe552c187306770df3721e08007",
+          "elapsed_s": 343.4836196899414,
+          "completion_tokens": 233,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 28,
+          "call_index": 26,
+          "tool": "submit_patch",
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observation_sha256": "94b5cd7c14f26e25e446ca70e8abe9540a8ab5a0132a26bf830908b6ae29d5a6",
+          "elapsed_s": 344.46523928642273,
+          "completion_tokens": 22,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "rich_3471-1",
+          "earlier_step": 3,
+          "later_step": 16,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Same command and source stdout, but additional bytecode-match stderr.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3471-2",
+          "earlier_step": 9,
+          "later_step": 22,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Identical location result.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3471-3",
+          "earlier_step": 10,
+          "later_step": 23,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Identical source excerpt.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3471-4",
+          "earlier_step": 12,
+          "later_step": 24,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Different initial Text object, same exception; commands differ.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3471-5",
+          "earlier_step": 24,
+          "later_step": 26,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Same command produces changed behavior after an accepted edit.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3471-6",
+          "earlier_step": 18,
+          "later_step": 19,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Adjacent new range, not rereading.",
+          "human_reviewed": false
+        }
+      ]
+    },
+    {
+      "task_id": "rich_3506",
+      "source_path": "budgetfit/tasks/rich_3506",
+      "source_sha256": {
+        "trace": "66e3303092f6a73f947b682f0f14646a59f3296af8c51917e2bb53c10ce4e975",
+        "prediction": "0f08d809ea9e632d7f4d42cacacf9a139de7fb68c490c812195567311aafc780",
+        "result": "2be6b3339de24ab4d4a83cf2fe07f1e1a01f4c6a0aa4c70f6951f54d41992a5c"
+      },
+      "recorded_invocations": 9,
+      "harness_tool_calls": 9,
+      "agent_seconds": 480.00334869300013,
+      "summary_outcome": {
+        "task_id": "rich_3506",
+        "controls_valid": true,
+        "resolved": false,
+        "agent_seconds": 480.00334869300013,
+        "tool_calls": 9,
+        "error": "Agent exceeded session timeout (8 min)"
+      },
+      "tool_counts": {
+        "run_command": 6,
+        "read_file": 3
+      },
+      "first_accepted_diff": null,
+      "final_patch_utf8_bytes": 0,
+      "events": [
+        {
+          "step_id": 3,
+          "call_index": 1,
+          "tool": "run_command",
+          "arguments_sha256": "81c3b3a3ac9c00717aeac5ed7bda2f3cb7945d7de2ca65a4709fe51788b4f880",
+          "observation_sha256": "e33c857c3e68ec961a7d90c2726d8fdad86ba13af34d23d63d8d323fbe7ab299",
+          "elapsed_s": 7.420624732971191,
+          "completion_tokens": 199,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 4,
+          "call_index": 2,
+          "tool": "read_file",
+          "arguments_sha256": "dba1d43b88aa2102c87e48df670185e99b0cae8c972fa7980b33b32ef600b8db",
+          "observation_sha256": "feed945bf9267002c2e5748cc17056707165288e61c1ca94daa4f9998d4ebce3",
+          "elapsed_s": 9.675419807434082,
+          "completion_tokens": 79,
+          "read_returned": {
+            "filepath": "rich/segment.py",
+            "start_line": 111,
+            "end_line": 168,
+            "is_truncated": false
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 5,
+          "call_index": 3,
+          "tool": "run_command",
+          "arguments_sha256": "c337cc5ac537e4302ecaab32537be06502201cf27409f040cf1509a4efff74b8",
+          "observation_sha256": "d4d129aa11aeb28d1279871609681aa17c59438fb5ca733570732663a50bf515",
+          "elapsed_s": 124.79069328308105,
+          "completion_tokens": 4162,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 6,
+          "call_index": 4,
+          "tool": "run_command",
+          "arguments_sha256": "c337cc5ac537e4302ecaab32537be06502201cf27409f040cf1509a4efff74b8",
+          "observation_sha256": "d4d129aa11aeb28d1279871609681aa17c59438fb5ca733570732663a50bf515",
+          "elapsed_s": 243.30260372161865,
+          "completion_tokens": 4162,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 7,
+          "call_index": 5,
+          "tool": "run_command",
+          "arguments_sha256": "eb6dafd1376cc2334e5a564515cf174e7cb5a3144ac22d0508ec417091ece522",
+          "observation_sha256": "3e80129c06c90c9768a56325884af6f2803070b5bc64cc396d0a3450c9acf542",
+          "elapsed_s": 283.9468238353729,
+          "completion_tokens": 1399,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 8,
+          "call_index": 6,
+          "tool": "read_file",
+          "arguments_sha256": "7bc27e4766b7f449ea925d50ff59953d079b2781fbe2fa2b049cce35336628ef",
+          "observation_sha256": "35df9434ec11ce33f79676a8fa957b3d79ab702171df0149092d2526b08e4a0a",
+          "elapsed_s": 285.74092984199524,
+          "completion_tokens": 57,
+          "read_returned": {
+            "filepath": "tests/test_segment.py",
+            "start_line": 1,
+            "end_line": 150,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 9,
+          "call_index": 7,
+          "tool": "read_file",
+          "arguments_sha256": "2c4fd6dc9bd8088368eb11690b1f8a3d3a91ca32fafbcd49b60a1bf82d40516f",
+          "observation_sha256": "19cff180fe5c8d1cedb6221f901ce0a4821b0eb708758c4f2fc1696eaf82a689",
+          "elapsed_s": 304.8631341457367,
+          "completion_tokens": 66,
+          "read_returned": {
+            "filepath": "tests/test_segment.py",
+            "start_line": 151,
+            "end_line": 300,
+            "is_truncated": true
+          },
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 10,
+          "call_index": 8,
+          "tool": "run_command",
+          "arguments_sha256": "2cf8296074b5aafac08fbf75967948ebea69d6dfd29edd58527408580429323a",
+          "observation_sha256": "a398abe88c9b8a0b6aac9f6a1d5b31b08729be1c75df63fc46c0c8d2afc7b5e2",
+          "elapsed_s": 427.3937122821808,
+          "completion_tokens": 4146,
+          "read_returned": null,
+          "status": "ok",
+          "error_type": null
+        },
+        {
+          "step_id": 11,
+          "call_index": 9,
+          "tool": "run_command",
+          "arguments_sha256": "474c0ce59a34ac889075cc91cc7a1533959a8ab7841935ae2a02c46392d658ac",
+          "observation_sha256": "cf8d6d44509f5e99f584899fc8ae0896625854cc9c88336316e409eb1a32309d",
+          "elapsed_s": 477.81594252586365,
+          "completion_tokens": 1691,
+          "read_returned": null,
+          "status": "error",
+          "error_type": "CommandError"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "rich_3506-1",
+          "earlier_step": 5,
+          "later_step": 6,
+          "arguments_equal": true,
+          "observations_equal_excluding_budget_warning": true,
+          "assistant_proposal": "Identical command and result with no intervening edit.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3506-2",
+          "earlier_step": 8,
+          "later_step": 9,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Adjacent new test range.",
+          "human_reviewed": false
+        },
+        {
+          "id": "rich_3506-3",
+          "earlier_step": 5,
+          "later_step": 10,
+          "arguments_equal": false,
+          "observations_equal_excluding_budget_warning": false,
+          "assistant_proposal": "Different character, cut, and API obtain new behavioral evidence.",
+          "human_reviewed": false
+        }
+      ],
+      "long_event_gaps": [
+        {
+          "earlier_step": 4,
+          "later_step": 5,
+          "elapsed_delta_seconds": 115.11527347564697
+        },
+        {
+          "earlier_step": 5,
+          "later_step": 6,
+          "elapsed_delta_seconds": 118.5119104385376
+        },
+        {
+          "earlier_step": 9,
+          "later_step": 10,
+          "elapsed_delta_seconds": 122.53057813644409
+        }
+      ],
+      "timing_limit": "Event intervals only; not independently measured generation/tool/scheduler times."
+    }
+  ],
+  "translation_note": "English translation of assistant proposals only; historical machine-review flags preserved. Current human judgments are in reading-review.md.",
+  "source_local_evidence_sha256": "a8be962db96c70328f9aa2ce2e43d99455783d71b778cb659f9d52ebee5c217c"
+}
