@@ -1,0 +1,1251 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "5a1ac2ac606e270c4cd8ffb3050ee6773c518046af8a5e230a5485a2ad8c4fc0",
+  "official_cpu": {
+    "kernel": "junzhejiao/issue34-official-controls-105-20261201",
+    "version": 1,
+    "log_sha256": "4ff9994a39525eb3aa67ce9103581a594b26a87dae78bbb1d3400a80f06e5406",
+    "complete": true,
+    "valid": 94,
+    "records": [
+      {
+        "task_id": "sqlparse_1a3bfbd50b",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_31903e09db",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_5ca50a2ee9",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_7334ac9915",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_791e25de46",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_8b0342730b",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "sqlparse_e92a032c81",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "arrow_1181",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 1,
+        "gold_rc": 1
+      },
+      {
+        "task_id": "arrow_1184",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 1,
+        "gold_rc": 1
+      },
+      {
+        "task_id": "arrow_1200",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 1,
+        "gold_rc": 1
+      },
+      {
+        "task_id": "arrow_1217",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 1,
+        "gold_rc": 1
+      },
+      {
+        "task_id": "arrow_1222",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 1,
+        "gold_rc": 1
+      },
+      {
+        "task_id": "lark_1433",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1481",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1521",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1540",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1596",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1614",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1619",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "lark_1642",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2271",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2509",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2523",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2727",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2796",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2816",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2818",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2846",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2930",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2935",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_2969",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3004",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3013",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3021",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3068",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3079",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3137",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3152",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3235",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3239",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3363",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3364",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3391",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3405",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3420",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3473",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3581",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3642",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3677",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3681",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3777",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3866",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_3877",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "click_c3535905c7",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_477",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_499",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_506",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_508",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_514",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_516",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_530",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_532",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_539",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_544",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_545",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_549",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_550",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_552",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_567",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_586",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_591",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_595",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_599",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_600",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_612",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_613",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_623",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_628",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_641",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "tomlkit_660",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "ml_collections_09742cfcd9",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 4,
+        "gold_rc": 4
+      },
+      {
+        "task_id": "ml_collections_39c88200a2",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "ml_collections_5f70ada5a8",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "ml_collections_b4368a2013",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": 4,
+        "gold_rc": 4
+      },
+      {
+        "task_id": "mobly_1001",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_1022",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_1023",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_1034",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_1060",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": null,
+        "gold_rc": null
+      },
+      {
+        "task_id": "mobly_1071",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": null,
+        "gold_rc": null
+      },
+      {
+        "task_id": "mobly_2c6135e1ef",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_683",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": null,
+        "gold_rc": null
+      },
+      {
+        "task_id": "mobly_686",
+        "checks": {
+          "empty_patch_fails_tests": false,
+          "gold_patch_passes_tests": false
+        },
+        "valid": false,
+        "empty_rc": null,
+        "gold_rc": null
+      },
+      {
+        "task_id": "mobly_910",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_934",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_935",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_942",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_945",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_952",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_954",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_957",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_959",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_970",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_989",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      },
+      {
+        "task_id": "mobly_995",
+        "checks": {
+          "empty_patch_fails_tests": true,
+          "gold_patch_passes_tests": true
+        },
+        "valid": true,
+        "empty_rc": 1,
+        "gold_rc": 0
+      }
+    ],
+    "pending_ids": [],
+    "passed_ids_in_frozen_order": [
+      "sqlparse_1a3bfbd50b",
+      "lark_1614",
+      "click_3681",
+      "mobly_942",
+      "click_3581",
+      "mobly_989",
+      "click_3021",
+      "lark_1642",
+      "click_3642",
+      "mobly_935",
+      "click_3013",
+      "lark_1481",
+      "click_2727",
+      "sqlparse_31903e09db",
+      "tomlkit_591",
+      "click_3079",
+      "tomlkit_628",
+      "click_3004",
+      "mobly_2c6135e1ef",
+      "tomlkit_599",
+      "lark_1619",
+      "tomlkit_552",
+      "tomlkit_613",
+      "click_3877",
+      "mobly_1034",
+      "sqlparse_7334ac9915",
+      "tomlkit_514",
+      "tomlkit_530",
+      "click_3137",
+      "mobly_959",
+      "mobly_1001",
+      "click_3391",
+      "sqlparse_791e25de46",
+      "tomlkit_641",
+      "click_2846",
+      "lark_1521",
+      "tomlkit_600",
+      "click_3473",
+      "click_2271",
+      "click_3420",
+      "click_2523",
+      "ml_collections_5f70ada5a8",
+      "lark_1596",
+      "tomlkit_532",
+      "tomlkit_623",
+      "lark_1540",
+      "tomlkit_595",
+      "sqlparse_5ca50a2ee9",
+      "tomlkit_506",
+      "sqlparse_8b0342730b",
+      "click_c3535905c7",
+      "click_3677",
+      "tomlkit_477",
+      "tomlkit_544",
+      "click_2818",
+      "tomlkit_550",
+      "click_3068",
+      "click_3777",
+      "click_3364",
+      "tomlkit_508",
+      "click_3239",
+      "click_2816",
+      "tomlkit_516",
+      "click_3235",
+      "mobly_957",
+      "click_2969",
+      "mobly_910",
+      "click_3405",
+      "tomlkit_549",
+      "tomlkit_539",
+      "click_3866",
+      "tomlkit_660",
+      "click_2935",
+      "click_3363",
+      "ml_collections_39c88200a2",
+      "click_2509",
+      "click_3152",
+      "sqlparse_e92a032c81",
+      "tomlkit_586",
+      "click_2930",
+      "lark_1433",
+      "tomlkit_545",
+      "tomlkit_499",
+      "mobly_952",
+      "tomlkit_567",
+      "tomlkit_612",
+      "mobly_945",
+      "mobly_995",
+      "mobly_934",
+      "mobly_954",
+      "click_2796",
+      "mobly_1022",
+      "mobly_970",
+      "mobly_1023"
+    ],
+    "pass_counts_by_repo": {
+      "andialbrecht/sqlparse": 7,
+      "lark-parser/lark": 8,
+      "pallets/click": 34,
+      "google/mobly": 17,
+      "python-poetry/tomlkit": 26,
+      "google/ml_collections": 2
+    },
+    "transfer_scope": "Only the pinned CPU notebook instance has measured controls. Recheck with the received offline package in the target runtime."
+  },
+  "l4_calibration": {
+    "kernel": "junzhejiao/issue34-l4-calibration-20261201",
+    "version": 1,
+    "log_sha256": "c992ed2e1471867d9ac99426a0e6c21bd686abacd207ebe17b403c5e8aeef220",
+    "result": {
+      "task_count": 3,
+      "valid_controls": 3,
+      "resolved": 1,
+      "measured_tasks": 3,
+      "wall_seconds": 1602.834,
+      "phase_seconds": {
+        "compile.log": 31.773,
+        "empty.log": 30.587,
+        "gold.log": 22.387,
+        "inference.log": 1436.887,
+        "agent.log": 23.635
+      },
+      "tasks": [
+        {
+          "task_id": "rich_3454",
+          "controls_valid": true,
+          "inference_attempted": true,
+          "resolved": true,
+          "test_exit_code": 0,
+          "verify_error": null,
+          "verification_completed": true,
+          "agent_seconds": 249.40708912599996,
+          "tool_calls": 28,
+          "error": null
+        },
+        {
+          "task_id": "rich_3506",
+          "controls_valid": true,
+          "inference_attempted": true,
+          "resolved": false,
+          "test_exit_code": 1,
+          "verify_error": null,
+          "verification_completed": true,
+          "agent_seconds": 480.0370053480001,
+          "tool_calls": 13,
+          "error": "Agent exceeded session timeout (8 min)"
+        },
+        {
+          "task_id": "fastapi_9753",
+          "controls_valid": true,
+          "inference_attempted": true,
+          "resolved": false,
+          "test_exit_code": 1,
+          "verify_error": null,
+          "verification_completed": true,
+          "agent_seconds": 321.329046092,
+          "tool_calls": 28,
+          "error": null
+        }
+      ],
+      "scope": "Private L4x4 run of public tasks; not a competition score"
+    },
+    "hardware": [
+      "NVIDIA L4, 23034 MiB, 580.178.04",
+      "NVIDIA L4, 23034 MiB, 580.178.04",
+      "NVIDIA L4, 23034 MiB, 580.178.04",
+      "NVIDIA L4, 23034 MiB, 580.178.04"
+    ],
+    "model": "gemma-4-31b-it-qat-w4a16-ct revision 2",
+    "agent_zip_sha256": "58d0ef4039c841290f312c4d6b9da31081cc95d419c01ec4bb87f0a124a70b08",
+    "budget": {
+      "minutes": 8,
+      "calls": 28,
+      "turns": 80,
+      "command_timeout_seconds": 240,
+      "server_seed": 42
+    },
+    "calibration_scope": "Three fixed public tasks. This is insufficient to substitute for the conditional 120-task final-candidate measurement.",
+    "linear_120_task_wall_seconds": 45570.74
+  },
+  "launch_artifact_sha256": {
+    "l4-calibration\\runtime.ipynb": "a9f45ae779989ef3726e4ae51e16611dab8e503afc6b4b7e0c555c71a604ce12",
+    "official-controls\\verifier.ipynb": "9cfd617710053b27eecd79865541be652d10e9657b44fb80beacd221267fb47a",
+    "l4-calibration\\kernel-metadata.json": "eefa2ddf9109596571cfa59e02091ac9a3f8521243706fdf901bc497dbd87278",
+    "official-controls\\kernel-metadata.json": "84c3add37b1c4619fa26fdff69bf1b108d6dec6fed42bb2dd42be3d0f0ba3db9",
+    "l4-calibration\\preparation.json": "dd54ff4318eaf55e3f063806456ee407d66fd4edc88e58880a451969f71f896b"
+  }
+}
