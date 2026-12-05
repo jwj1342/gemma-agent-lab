@@ -6,7 +6,11 @@
 
 A collaborative workspace for the [Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent), exploring how agents locate relevant code, use tools, and repair real software issues.
 
-[Getting started](#getting-started) · [Results](#verified-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Kickoff slides](https://www.overleaf.com/project/6ac31a4a617496d875323ad8)
+[Final results](docs/experiments/2026-12-05-final-results.md) · [Getting started](#getting-started) · [Results](#verified-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Kickoff slides](https://www.overleaf.com/project/6ac31a4a617496d875323ad8)
+
+> **The competition closed on December 2, 2026.** Our final private score was **0.13** (rank 3,152 of 7,142 teams),
+> with 0.18 on the public half. See the [final results](docs/experiments/2026-12-05-final-results.md) for all fifteen
+> submissions and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12).
 
 **New to the workspace?** Use the [repository map](docs/repository-map.md) to find files and the
 [Kaggle walkthrough](docs/kaggle-runtime.md) to run our baseline with your own account.
@@ -39,11 +43,12 @@ flowchart LR
 
 ## 📊 Verified results
 
-The submitted baseline uses `gemma-4-31b-it-qat-w4a16-ct` with no LoRA. The following are recorded results, last updated on **October 9, 2026**.
+The submitted baseline uses `gemma-4-31b-it-qat-w4a16-ct` with no LoRA. The competition row was updated on **December 5, 2026**; the other rows date from **October 9, 2026**.
 
 | Evaluation | Result | Evidence |
 | --- | --- | --- |
-| Official competition submission | **0.12 public score**, submission `56844353` complete; private score unavailable | [Submission record](resource/manifests/competition-result.json) |
+| Final competition result | **0.13 private score**, rank 3,152 of 7,142; 0.18 public; best private build 0.17 | [Final results](docs/experiments/2026-12-05-final-results.md) |
+| First official submission | 0.12 public and 0.10 private, submission `56844353` | [Submission record](resource/manifests/competition-result.json) |
 | Kaggle L4×4 smoke test | `rich_3454` resolved; **84 tests passed**, including one added regression test | [L4 run](resource/manifests/kaggle-runtime-smoke.json) |
 | Independent H100 smoke test | The same public task passed compilation, offline generation, and patch verification | [H100 run](resource/manifests/hpc-smoke.json) |
 | First LoRA pilot on H100 | 64 SFT updates across two phases; corrected agent completed `rich_3454` with **84 passed tests** | [Pilot report](docs/first-lora.md) |

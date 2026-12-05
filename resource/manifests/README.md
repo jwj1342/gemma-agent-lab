@@ -26,6 +26,7 @@ resolved patch on the first task. The graph's marginal diagnostic information re
 | File | Purpose |
 | --- | --- |
 | [competition-result.json](competition-result.json) | Completed official score for submission 56844353 |
+| [competition-final-20261205.json](competition-final-20261205.json) | Final public and private scores for all fifteen submissions, and our final leaderboard position |
 | [competition-submission.json](competition-submission.json) | Original upload receipt and tested ZIP identity |
 | [hpc-smoke.json](hpc-smoke.json) | H100 allocation, one-task results, controls, and artifact hashes |
 | [local-evaluation.json](local-evaluation.json) | Matched baseline/LoRA batch outcomes, cache reuse, timings, and verified resume |

@@ -9,6 +9,7 @@ Existing baseline results predate this convention. Their authoritative receipts 
 
 | Date | Report |
 | --- | --- |
+| 2026-12-05 | [Final competition results](2026-12-05-final-results.md) |
 | 2026-12-01 | [Issue #34 runtime handoff and teacher evidence correction](2026-12-01-issue34-runtime-handoff.md) |
 | 2026-11-25 | [Teacher source-graph mechanism pilot](2026-11-25-teacher-source-graph-pilot.md) |
 | 2026-11-24 | [Evaluation infrastructure closeout and corrected handoff](2026-11-24-evaluation-infrastructure-closeout.md) |
