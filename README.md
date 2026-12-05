@@ -14,7 +14,7 @@ Experiments, tooling and lessons from our five-person team in the Kaggle Gemma 4
 [![Repository map](https://img.shields.io/badge/Docs-Repository%20map-40513B?style=flat-square&logo=readthedocs&logoColor=white)](docs/repository-map.md)
 [![Data archive](https://img.shields.io/badge/Data-Archive-946B2D?style=flat-square&logo=github&logoColor=white)](data/gemma-agent-lab-data/README.md)
 
-[Results](#verified-results) · [Documentation](#documentation)
+[Retrospective](#retrospective) · [Results](#verified-results) · [Documentation](#documentation)
 
 </div>
 
@@ -27,6 +27,25 @@ Experiments, tooling and lessons from our five-person team in the Kaggle Gemma 4
 This repository is our team's research workspace and post-competition archive: the tooling to package and evaluate agents, a report for every route we tried, all fifteen submissions, and the data behind them.
 
 > **The competition closed on December 2, 2026.** Our best submission, the edit-early prompt rule of October 19, scored **0.17** on the private leaderboard. The final ranking counted 0.13 from our two final picks (rank 3,152 of 7,142 teams), with 0.18 on the public half. The [final results](docs/experiments/2026-12-05-final-results.md) list all fifteen submissions, and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12) tell the whole story.
+
+<a id="retrospective"></a>
+
+## 🎞️ Post-competition retrospective
+
+Our 25-slide retrospective tells the whole story, from what the competition asked for to how every submission scored.
+
+<p align="center">
+  <a href="https://github.com/jwj1342/gemma-agent-lab/releases/download/retrospective-2026-12/gemma4-agent-retrospective.pdf"><img src="https://github.com/jwj1342/gemma-agent-lab/releases/download/retrospective-2026-12/retrospective-preview.png" alt="The whole story on one page: best private score 0.17, ranked score 0.13, top score 0.34, fifteen submissions, five routes" width="720"></a>
+</p>
+
+<p align="center"><b><a href="https://github.com/jwj1342/gemma-agent-lab/releases/download/retrospective-2026-12/gemma4-agent-retrospective.pdf">Download the slides (PDF)</a></b> · <a href="https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12">Release page</a> · <a href="docs/experiments/2026-12-05-final-results.md">Scores for all fifteen submissions</a></p>
+
+| Part | What it covers |
+| :--- | :--- |
+| Background | What a language model does, how an agent wraps it, and four ways to change an agent's behaviour |
+| The competition | Task and submission inputs and outputs, the 12-hour limit, and the final public and private leaderboards |
+| What we tried | The two-month timeline, the team, and five routes from LoRA training to evaluation |
+| What we submitted | All fifteen submissions with public and private scores, and the small-model entry |
 
 ## 🔬 Research routes
 
