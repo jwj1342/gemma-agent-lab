@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "date": "2026-11-25",
+  "policy_version": "v2",
+  "checks": [
+    "36 released source hashes and 9 independent outcomes verified",
+    "270 requests, 71 missing-old_string requests and 13 released token-drop events verified",
+    "57 read ranges and latest-exposure links recomputed; A/B/C boundaries checked",
+    "Original human annotations unchanged; v2 policy fields and exactly three changed redundancy decisions verified",
+    "Run and group summaries recomputed; unadjudicated utility remains explicit",
+    "Historical 3,012 recorded requests across 108 attempts and category totals reconciled",
+    "English content, local Markdown links, Python syntax and whitespace checked"
+  ],
+  "limitations": [
+    "No inference, trace command or verifier replay",
+    "Policy exemption does not establish usefulness, forgetting or avoidable cost",
+    "36 pre-source-write reads remain individually unadjudicated for usefulness"
+  ],
+  "historical_audit_sha256": {
+    "calls.jsonl": "64e1c4fa85adbc19fd9a9ce11bea66d31dc152d35e61101e0a089e07f6c34b28",
+    "summary.json": "66b5d33033c65368bba9e8d4f2e138b18e5bbdc31ffb1f0ef37bea034e984e7a",
+    "per-attempt.csv": "89afb3387910eb70f1143dd6b01e655235a1adf182331a8659d0724b2e1149cf"
+  },
+  "artifact_sha256": {
+    "call-evidence.csv": "5f8b164157ca2729c36d4fddbdd09f4c94416a09d5f8a4d1b8e1b9a8a0db643f",
+    "compaction-events.csv": "e8ce8da7b40d16bc435f00adc8d3d58042d51cfe7cb743cc885c24875da0434f",
+    "edit-boundaries.csv": "3268fe46da2f81ab693fbd02680ce7ee890cc088a9b21f28b59ac1eb2d2c88e3",
+    "evidence-manifest.json": "838c80935fb994c1085b4ea1ca842aaa66a9adf9ea256924d56c01dee65099cd",
+    "group-summary.csv": "f4e9c22995297d05015ffc02ee62bca7764e57c0913d9924fe25cb3002975247",
+    "human-annotations.csv": "2ccf5bef52152b533990b3c9c78d39f5142771992d4d420e951cf4313650d83a",
+    "issue33-progress-comment.md": "5521e1e337be853d2d8c17853fbcf8e968fb9e7d7e2eb41ff85408d2eed21fd1",
+    "issue36-definitions.md": "b2cbf817a2739f381ca3d6164ee4676805113f8d816f6a05abad3a171480ed31",
+    "policy-revisions.csv": "637310a0c39e9856d01bbc8eceb545cda2b4f0b024f5e2f5493b6b29e0388c81",
+    "read-evidence.csv": "4ccecbc9c4c3e7bd11b3051aa52cabea5f9ed5843a8125a1eeb062fd2b17fcb0",
+    "reading-review.md": "fd46e5684b312656788cc086afc610320f65a6ae602332fc413fd45e8e17fbea",
+    "run-summary.csv": "6e81331bd73484a071d7d2751b91a30cc48fd6cb62c7574dd4b183ab5a17eab5",
+    "verify-package.py": "fc173de13b522ab67a775fcb68cbdcaa882927f4ac38e769b5abc32e14f72d66"
+  }
+}

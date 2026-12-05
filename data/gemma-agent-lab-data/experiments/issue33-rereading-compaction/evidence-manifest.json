@@ -1,0 +1,265 @@
+{
+  "date": "2026-11-25",
+  "owner": "liaodid",
+  "reviewer_requested": "Sholpan1no",
+  "status": "owner_approved_v2_policy_revision_peer_review_pending_not_exhaustive_annotation",
+  "release": "https://github.com/jwj1342/gemma-agent-lab-data/releases/tag/budgetfit-eight-seeds-20261115",
+  "source_root_name": "gemma-agent-lab-budgetfit-eight-seeds",
+  "source_files": [
+    {
+      "task_id": "rich_3063",
+      "run": "run-s0",
+      "files": {
+        "run-s0/tasks/rich_3063/trace.json": "7c555297411cde2d48136a92b9cc096ab8f8e837b83dad8a4a5413ccc29727ac",
+        "run-s0/tasks/rich_3063/prediction.json": "853f568d8341f918ce6eefd6c9b59dd430748a3ab98e11bc1d9fc0858d187b3d",
+        "run-s0/tasks/rich_3063/result.json": "e9bc149edbfb3de37e6a7fbf6659000794875987dcaeb846c8aa1ec89fb3b298",
+        "run-s0/tasks/rich_3063/outcome.json": "5fe5a903f58e8205f92244785ee9a9743141c247da36bcc253be64a0e6f94dce"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": []
+    },
+    {
+      "task_id": "rich_3063",
+      "run": "run-s1",
+      "files": {
+        "run-s1/tasks/rich_3063/trace.json": "81aaba217ae7fa706b7521886f41a4e920e9ae49778341e951895f5754104d19",
+        "run-s1/tasks/rich_3063/prediction.json": "2ac5359a33698331a1285dd08ace2436e21c220b070d25f50d0a6a16e4a37a89",
+        "run-s1/tasks/rich_3063/result.json": "68cb16b3a2ce37fffbb108cd9edff727b7f0768c17acc8b77d93b9858d81638d",
+        "run-s1/tasks/rich_3063/outcome.json": "7a7081730fbc897911862df2452df82410885690feba4d8d460d10499a553f25"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        11,
+        27
+      ]
+    },
+    {
+      "task_id": "rich_3063",
+      "run": "run-s2",
+      "files": {
+        "run-s2/tasks/rich_3063/trace.json": "459bbb42db295154590b1733ea7a801fac0c22bc048bf08454d3b584b7aa06ba",
+        "run-s2/tasks/rich_3063/prediction.json": "75a4ea579fbfe691e8f76d8f86fb784a91c81da1f2171a8fe3d614138d33884a",
+        "run-s2/tasks/rich_3063/result.json": "ff13e91d92bcd21f9704fc7f484a117b419376c79dacd582e93cf27f806e6be3",
+        "run-s2/tasks/rich_3063/outcome.json": "d94b9429fb6f6215d43c3807c5399e90cbcd8c9c6681e93d303d16bdbebe4572"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        24
+      ]
+    },
+    {
+      "task_id": "fastapi_5624",
+      "run": "run-s0",
+      "files": {
+        "run-s0/tasks/fastapi_5624/trace.json": "688fa45172f281ad217c6ce8b8588a3116741c4a946db1ae914870e26728f7c1",
+        "run-s0/tasks/fastapi_5624/prediction.json": "4bca6792315a2321d84486f93e09d1cb6ca59d2e0be44ea29273eac7d4d3f57b",
+        "run-s0/tasks/fastapi_5624/result.json": "578b3adb7d8a6ef9a4a88e9c1a45bc8f600f0543bcda60590b82fafdf8c6516b",
+        "run-s0/tasks/fastapi_5624/outcome.json": "842df12940893dd8f520a37282a0a68875df7e45362502295ae2e4c5570c5034"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        16
+      ]
+    },
+    {
+      "task_id": "fastapi_5624",
+      "run": "run-s1",
+      "files": {
+        "run-s1/tasks/fastapi_5624/trace.json": "2140bf097d8f1448b4fda0837c78b3abd6e22ffb37006fda829f1aa17597f079",
+        "run-s1/tasks/fastapi_5624/prediction.json": "07f85b90a86f3280cdf1f5e26361168f8646c4bce6b9d03894fea00fa0fe87c7",
+        "run-s1/tasks/fastapi_5624/result.json": "5b5fa34cf92b9beb1f0a2b348b409ab3501fe6fb627cfcab76ae75c0e4d93768",
+        "run-s1/tasks/fastapi_5624/outcome.json": "128f1803df190b5675855455b2087a822a537c2888c37dd0d49fb16b7c47812f"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        20
+      ]
+    },
+    {
+      "task_id": "fastapi_5624",
+      "run": "run-s2",
+      "files": {
+        "run-s2/tasks/fastapi_5624/trace.json": "58c87714a93731426e25e121f971d8ee1a8a223975b3b42f4c98f091a62e7f47",
+        "run-s2/tasks/fastapi_5624/prediction.json": "f39e0d8587c55a4def17431630c39466c25d47fb43acd26b77c7ca40578e2c4a",
+        "run-s2/tasks/fastapi_5624/result.json": "233f085e92302414dc91f247f3e51b005818df2431b261e3870c030d55290c1b",
+        "run-s2/tasks/fastapi_5624/outcome.json": "bf193c593973d4748cd4e10defdf0aeaff1ad18ff215301798d76438df81f821"
+      },
+      "missing_old_string_steps": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "confirmed_source_write_steps": []
+    },
+    {
+      "task_id": "rich_3506",
+      "run": "run-s0",
+      "files": {
+        "run-s0/tasks/rich_3506/trace.json": "ff274241099ae249529e7882d77856701abc58ee7d282567c641b5dec42c2679",
+        "run-s0/tasks/rich_3506/prediction.json": "db8ba6eb17a716c5e96193c9b319eabf24e861b3abee03aba91487220a99ea7d",
+        "run-s0/tasks/rich_3506/result.json": "8d53a21910a1508923c11199ef5f820107a79d3d69205dc5d28f667a497a9889",
+        "run-s0/tasks/rich_3506/outcome.json": "4a11131b643f83756fe18ee917557700d7a2b064d35ef4bc6b66433d96eb2404"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        6
+      ]
+    },
+    {
+      "task_id": "rich_3506",
+      "run": "run-s1",
+      "files": {
+        "run-s1/tasks/rich_3506/trace.json": "9e90336dd1a0cb6ab5c7b2394b916483610ff3f73846f5ed4185321f5c2ec5a8",
+        "run-s1/tasks/rich_3506/prediction.json": "df93c82c34f943516154beb8c830cc2f7e64a79ec3cf1f36a8c6682d4b32584a",
+        "run-s1/tasks/rich_3506/result.json": "3754017957f116f1295e60fbf370cd3b3cf9b8f14ae2a6d3cdf81dec81e458a9",
+        "run-s1/tasks/rich_3506/outcome.json": "820bec0d7757ada0418457891c759d17358c456ec5fa53e02df2275c11045078"
+      },
+      "missing_old_string_steps": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "confirmed_source_write_steps": [
+        23
+      ]
+    },
+    {
+      "task_id": "rich_3506",
+      "run": "run-s2",
+      "files": {
+        "run-s2/tasks/rich_3506/trace.json": "fab19d276641c9cccf3c19983bcf4928f386bb06910b90fb236c755142a286ec",
+        "run-s2/tasks/rich_3506/prediction.json": "d39046b8055788d31fc6c2c07b3865d2469d73ed360fe204ae0c639038cfa297",
+        "run-s2/tasks/rich_3506/result.json": "48f108e84a0cf4162b7739cae685d976693553484e97ef65b37c52c0313d1521",
+        "run-s2/tasks/rich_3506/outcome.json": "7e0e379ef18697128b991804bdc2811946c4f6f23a0d3909620c95e024d9c751"
+      },
+      "missing_old_string_steps": [],
+      "confirmed_source_write_steps": [
+        9
+      ]
+    }
+  ],
+  "human_input_sha256": {
+    "step2/rich_3063.comparison.zh-CN.txt": "325e462957627bfa31d2455f1863584515bdf378f62635683a5306978ca928c3",
+    "step2/fastapi_5624.comparison.zh-CN.txt": "378443347111952bcdcaf660117fdc2a97e8957e2a4e4e16252473cac66f27eb",
+    "step2/rich_3506.comparison.zh-CN.txt": "d70d116d602508c9e9b90bf1bc49d18459ee5cdea6e485a4a7ed656c29b81ae7",
+    "step3/rich_3063.compaction-review.zh-CN.txt": "85abd8e38189f7cf16b628ed2516893594e115d23befee0199a079139dd6b173",
+    "step3/fastapi_5624.compaction-review.zh-CN.txt": "0317da62fb9990311d0c9146c5420f2dff1dbea9b7599145638cb0d827a53d0a",
+    "step3/rich_3506.compaction-review.zh-CN.txt": "bd3db03a8b99af6b79dc3fcc900d052452f87c2cd9fb1e81b58163e6b8d70c5b"
+  },
+  "official_events_sha256": "46af1c2eee2bed4e4c149916a1ada99058efee3ded1706ef15f22fdedd290e0c",
+  "analysis_input_sha256": {
+    "read-compaction-links.csv": "f5f539ecf474b22e1fa0d6ebb3c27604eb1e4cfb2667f7ac2cfcb5425852753c",
+    "call-labels-step3-draft.csv": "b0925d7b1f617692399a7f969e3f51cf8d7308d4e9e8f9435eb83d4d90eb35ad",
+    "edit-boundary-comparison.csv": "d366c652323b775ac1f52b8f0741ede5a2af78ad032908dc4204a80456385ab1",
+    "run-inventory.csv": "3890354575e377e2b9c3885ddc9c02cd8a63e7b87da13afed1ff791f8accfa05"
+  },
+  "code_revision": "e2837a847a89a8ad6510f02babbeeace77f038db",
+  "rules": {
+    "threshold": "strictly greater than 2500",
+    "missing_metrics": "skip, record bridged missing LLM steps; also report strict sensitivity",
+    "event_timing": "drop on current step occurs before its tool call",
+    "read_exposure": "read_file only; latest exposure per line in same source version; not full prompt accessibility",
+    "no_editor": "whole trace for proxy flag",
+    "same_file_changed": "reset line coverage after confirmed file mutation; cross-version coordinate pairs are secondary only"
+  },
+  "annotation_scope": {
+    "tool_calls": 270,
+    "read_file_calls": 57,
+    "pre_source_write_reads": 41,
+    "utility_judgments": 11,
+    "execution_only_judgments": 2,
+    "pre_source_write_wholly_previous_reads": 5,
+    "unadjudicated_pre_source_write_read_utility": 36
+  },
+  "non_independence": "Nine attempts on three selected tasks; six shared-trace contrasts are not independent samples. r4 s0-s2 duplicate the eight-seed release.",
+  "historical_review": "https://github.com/jwj1342/gemma-agent-lab-data/blob/ff9857358d7138b77273c48bcec35b467d714032/experiments/issue14-rereading-review/reading-review.md",
+  "semantic_limit": "No reconstructed model context. Token drops and repeated ranges do not establish forgotten information or causal effects.",
+  "owner_approval": "Owner approved the definitions report, cross-compaction exemption and context reacquisition overhead distinction, and authorized updating the existing PR and responding on Issues #33 and #36.",
+  "policy_revision": {
+    "version": "v2",
+    "date": "2026-11-25",
+    "previous_commit": "c9d436f0a9068d7e03b3a5adae5a403cf6935cfc",
+    "historical_human_annotations_sha256": "2ccf5bef52152b533990b3c9c78d39f5142771992d4d420e951cf4313650d83a",
+    "previous_artifact_sha256": {
+      "reading-review.md": "223e66e6a267ccc9512081ef989fbbe95cbad39ce5754e84f529fa36900b64ad",
+      "call-evidence.csv": "8e91fbb37dee09d79a8a1c39f8753db054799204011097c446bbed1175ca218f",
+      "read-evidence.csv": "df2e6d76a4cce5474bc690e6562de84f1a31e6a848ef623c4a2eb2e79c112732",
+      "run-summary.csv": "9b70c37229e29dccf00f3e5970ebcdcdf03294bf5c43998d6e13a5814a213dd8",
+      "group-summary.csv": "b262ed7f0494c5d550d6411ba3f9f06da0d243b5c57f28eee2a8bc152f2701b0",
+      "evidence-manifest.json": "5d5674f633cb42bc8cc672f0ceb08d40b7bca151d58a4d6ec7fe58b5605e76e1",
+      "verification.json": "62ac21e2140aa4f6084d7434454628ddad84db36603c0f72dcef3b02c253fdc9"
+    },
+    "changed_redundant_labels": 3,
+    "historical_fields": "human_usefulness, human_rationale, utility_status and human_annotation_status retain the original v1 adjudication; human-annotations.csv is byte-identical to v1.",
+    "current_fields": "Use redundancy_policy_version, redundancy_assessment and redundancy_counted for v2; blank redundancy_counted means unadjudicated, not false.",
+    "exemption": "Any old line crossing a supported token-drop signal since its latest same-version read exempts the read call; retain mixed-line counts and all request/time/token costs.",
+    "interpretation": "Cross-compaction reads are context reacquisition overhead, potentially necessary at the time and potentially avoidable through workflow changes; neither forgetting nor utility is established.",
+    "source_evidence_unchanged": true,
+    "reproducibility": "python3 verify-package.py --source-root /path/to/gemma-agent-lab-budgetfit-eight-seeds; add --historical-audit /path/to/reviewed-v1 to check the 3,012-request historical total"
+  }
+}

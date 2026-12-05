@@ -9,7 +9,7 @@ bundle and a smaller PR diff. The assignment remains open until those outputs ar
 | Source inventory and permissions | #41, approved by the maintainer |
 | Provisional cohort | 105 tasks over seven repositories, selected from 220 legacy rc=0/1 rows |
 | Full official CPU controls | 105 of 105 checked, 94 accepted, in `junzhejiao/issue34-official-controls-105-20261201` version 1 |
-| Trillium transfer | [Private data release](https://github.com/jwj1342/gemma-agent-lab-data/releases/tag/issue34-mined-offline-20261201), ten verified parts and a checksum |
+| Trillium transfer | [Data release](https://github.com/jwj1342/gemma-agent-lab/releases/tag/issue34-mined-offline-20261201), ten verified parts and a checksum |
 | Candidate timing preflight | 1,602.834 wall seconds on four NVIDIA L4s in `junzhejiao/issue34-l4-calibration-20261201` version 1 |
 | H100 session budget | 4 minutes and 28 calls, with a separate comparison against actual L4 time |
 | Review | PR #42 keeps the mined tooling and moves the control gate to the #26 batch notebook |

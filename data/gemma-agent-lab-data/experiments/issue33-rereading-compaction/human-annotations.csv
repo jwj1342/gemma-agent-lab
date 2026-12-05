@@ -1,0 +1,14 @@
+task_id,run,step_id,tool,phase,prior_usefulness_label,human_usefulness,human_execution,review_stage,review_question,reviewer,status,rationale
+rich_3063,run-s0,14,run_command,pre_edit,redundant_conditional,redundant,,3,1,liaodid,explicit_scoped_human_judgment,Final review explicitly judges step 14 unnecessary.
+rich_3063,run-s0,20,run_command,pre_edit,redundant,redundant,,3,2,liaodid,explicit_scoped_human_judgment,Maintained redundant judgment; no token drop between the repeated requests.
+rich_3063,run-s0,29,run_command,pre_edit,redundant,redundant,,3,2,liaodid,explicit_scoped_human_judgment,"Maintained redundant judgment; both requests follow the drop, with no intervening drop."
+rich_3063,run-s1,10,run_command,pre_edit,,,valid_bug_reproduction,2,,liaodid,explicit_scoped_human_judgment,"Human review accepts the MarkupError as a valid reproduction, not a broken probe."
+rich_3063,run-s2,23,read_file,pre_edit,confirmation,confirmation,,3,3,liaodid,explicit_scoped_human_judgment,Useful confirmation before editing; no intervening token-drop signal.
+fastapi_5624,run-s0,15,run_command,pre_edit,,,valid_bug_reproduction,2,,liaodid,explicit_scoped_human_judgment,Human review accepts the assertion failure as a valid bug reproduction.
+fastapi_5624,run-s1,15,read_file,pre_edit,confirmation_conditional,redundant,,3,1,liaodid,explicit_scoped_human_judgment,Final review rejects the earlier conditional confirmation interpretation and judges this read unnecessary.
+fastapi_5624,run-s1,17,read_file,pre_edit,confirmation,confirmation,,3,2,liaodid,explicit_scoped_human_judgment,"Reviewer describes the purpose as checking whether a modification occurred. No intervening source write is observed; this is a purpose judgment, not evidence of a write."
+fastapi_5624,run-s2,20,read_file,pre_edit,redundant,redundant,,3,3,liaodid,explicit_scoped_human_judgment,Reviewer maintains unnecessary after seeing the intervening token-drop evidence.
+fastapi_5624,run-s2,23,read_file,pre_edit,redundant_conditional,redundant,,3,4,liaodid,explicit_scoped_human_judgment,Reviewer explicitly judges unnecessary after seeing the intervening token-drop evidence.
+rich_3506,run-s1,25,run_command,post_edit,useful_confirmation,confirmation,,2,,liaodid,explicit_scoped_human_judgment,Reviewer accepts added line numbers as useful confirmation; this is post-edit.
+rich_3506,run-s1,33,read_file,post_edit,confirmation,redundant,,3,3,liaodid,explicit_scoped_human_judgment,"Final review changes necessary confirmation to unnecessary confirmation; confirmation intent is retained, but usefulness is redundant."
+rich_3506,run-s2,8,run_command,pre_edit,suspected_redundancy,redundant,,3,4,liaodid,explicit_scoped_human_judgment,Final review strengthens suspected redundancy to an explicit redundant judgment.
