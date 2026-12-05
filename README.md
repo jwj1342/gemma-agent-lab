@@ -1,33 +1,42 @@
-# Gemma Agent Lab
+<div align="center">
 
-[![Repository checks](https://github.com/jwj1342/gemma-agent-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jwj1342/gemma-agent-lab/actions/workflows/ci.yml)
+# 🛠️ Gemma Agent Lab
 
-**Research and reproducible experiments for reliable open-model coding agents.**
+**Teaching Gemma 4 to fix real GitHub issues · research, submissions and retrospective**
 
-A collaborative workspace for the [Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent), exploring how agents locate relevant code, use tools, and repair real software issues.
+Experiments, tooling and lessons from our five-person team in the Kaggle Gemma 4 Developer Agent competition.
 
-[Final results](docs/experiments/2026-12-05-final-results.md) · [Getting started](#getting-started) · [Results](#verified-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Kickoff slides](https://www.overleaf.com/project/6ac31a4a617496d875323ad8)
+[![Kaggle competition](https://img.shields.io/badge/Kaggle-Competition-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/gemma-4-developer-agent)
+[![Final result](https://img.shields.io/badge/Private%20LB-0.13%20%C2%B7%20rank%203%2C152-E76F51?style=flat-square&logo=kaggle&logoColor=white)](docs/experiments/2026-12-05-final-results.md)
+[![Retrospective slides](https://img.shields.io/badge/Slides-Retrospective-B5483B?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12)
+<br>
+[![Repository checks](https://img.shields.io/github/actions/workflow/status/jwj1342/gemma-agent-lab/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=checks)](https://github.com/jwj1342/gemma-agent-lab/actions/workflows/ci.yml)
+[![Repository map](https://img.shields.io/badge/Docs-Repository%20map-40513B?style=flat-square&logo=readthedocs&logoColor=white)](docs/repository-map.md)
+[![Data archive](https://img.shields.io/badge/Data-Archive-946B2D?style=flat-square&logo=github&logoColor=white)](data/gemma-agent-lab-data/README.md)
 
-> **The competition closed on December 2, 2026.** Our final private score was **0.13** (rank 3,152 of 7,142 teams),
-> with 0.18 on the public half. See the [final results](docs/experiments/2026-12-05-final-results.md) for all fifteen
-> submissions and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12).
+[Getting started](#getting-started) · [Results](#verified-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
-**New to the workspace?** Use the [repository map](docs/repository-map.md) to find files and the
-[Kaggle walkthrough](docs/kaggle-runtime.md) to run our baseline with your own account.
-For repeated method comparisons on our prepared H100 environment, use the
-[local evaluation guide](docs/local-evaluation.md): fixed cohorts, one model startup per batch,
-cached environment controls, resumable results, and paired reports.
+</div>
 
-## 🔬 Research focus
+---
 
-We develop and evaluate agents built on the competition's required Gemma 4 base. The submitted baseline runs without a LoRA adapter. A [first SWE/graph LoRA pilot](docs/first-lora.md) completed training, checkpoint recovery, official quantized serving, and one-task repair verification. Broader repair and graph gains remain open research questions.
+## 🧭 About
 
-| Direction | Research question |
-| --- | --- |
-| Code localization | Can source search and code graphs find useful context within a limited budget? |
-| Tool use and repair | Can better tool selection, concise plans, and targeted checks produce more reliable patches? |
-| Evaluation | Which improvements survive matched-task comparisons and independent verification? |
-| Model adaptation | Can verified repair trajectories support useful parameter-efficient fine-tuning? |
+**[Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)** asked teams to make Gemma 4 fix real GitHub issues. The agent reads an issue and the repository at the buggy commit, works inside a fixed host harness with a small tool budget, and submits one patch that hidden tests then grade. Each submission ran about 120 tasks in a single 12-hour run on four L4 GPUs.
+
+This repository is our team's research workspace and post-competition archive: the tooling to package and evaluate agents, a report for every route we tried, all fifteen submissions, and the data behind them.
+
+> **The competition closed on December 2, 2026.** Our final private score was **0.13** (rank 3,152 of 7,142 teams), with 0.18 on the public half. The [final results](docs/experiments/2026-12-05-final-results.md) list all fifteen submissions, and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12) tell the whole story.
+
+## 🔬 Research routes
+
+| Route | What we changed | What we saw |
+| :--- | :--- | :--- |
+| LoRA training | Adapters trained on public, verified, repaired and synthetic repair trajectories | Training loss fell, but solved tasks did not rise, and adapters ran slower |
+| Prompt rules | One rule added to, or removed from, the system prompt | Added rules fixed their target failure without adding solved tasks; the edit-early rule held 0.17 on both halves |
+| Budgets and sampling | Tool calls, thinking budget, temperature | Similar solved counts at different runtimes, and runtime decided whether a submission scored at all |
+| Structure and tools | Two-agent split, code-graph tools, skills | Same or fewer solved tasks |
+| Evaluation | More seeds, trace labels, a 105-task mined set | Seed-to-seed noise of about ±1.6 tasks on our 29 development tasks |
 
 ```mermaid
 flowchart LR
@@ -65,11 +74,17 @@ from the competition leaderboard; evaluating a new method still requires fresh i
 
 ## 🚀 Getting started
 
+**New to the workspace?** Use the [repository map](docs/repository-map.md) to find files and the
+[Kaggle walkthrough](docs/kaggle-runtime.md) to run our baseline with your own account.
+For repeated method comparisons on our prepared H100 environment, use the
+[local evaluation guide](docs/local-evaluation.md): fixed cohorts, one model startup per batch,
+cached environment controls, resumable results, and paired reports.
+
 You can begin on a regular laptop. The packaging check below uses only Python 3.10+ and its standard library; GPU experiments can run in a Kaggle notebook.
 
 ### 1. Clone the workspace
 
-Accept your private-repository invitation and sign in with GitHub CLI:
+Clone with GitHub CLI, or with plain Git from the same URL:
 
 ```bash
 gh repo clone jwj1342/gemma-agent-lab
@@ -118,7 +133,7 @@ automatically; `--wheelhouse-mode record` enables a documented exploratory updat
 | [`src/`](src/) | Team implementations and future agent/training extensions |
 | [`docs/`](docs/) | Competition guides, research findings, and execution plans |
 | [`resource/`](resource/) | Reference snapshots, reading notes, provenance, and small evidence manifests |
-| [`data/`](data/) | Local original and processed datasets; large files excluded from Git |
+| [`data/`](data/) | The [archived team data](data/gemma-agent-lab-data/README.md) and local datasets; large files excluded from Git |
 | [`model/`](model/) | Local base weights and adapters; large files excluded from Git |
 | [`runs/`](runs/) | Local logs, outputs, caches, and checkpoints; artifacts excluded from Git |
 
@@ -153,6 +168,14 @@ The [32-page kickoff presentation](https://www.overleaf.com/project/6ac31a4a6174
 - **Review changes together.** Use feature branches, [Issues](https://github.com/jwj1342/gemma-agent-lab/issues), and [pull requests](https://github.com/jwj1342/gemma-agent-lab/pulls). Coordinate official submissions across the team.
 
 A clone does not include model weights, competition archives, local environments, or historical run outputs. Existing Trillium paths refer to the maintainer's workspace, `/scratch/jwj/kaggle_gemma4_agent`; other accounts need their own setup. GitHub access, Kaggle team membership, and cluster permissions are independent.
+
+## 🙌 Thanks
+
+Thanks to everyone who spent these two months on the competition together:
+
+**[@jwj1342](https://github.com/jwj1342)** · **[@KaltistEsperanta](https://github.com/KaltistEsperanta)** · **[@shizongniji](https://github.com/shizongniji)** · **[@liaodid](https://github.com/liaodid)** · **[@Sholpan1no](https://github.com/Sholpan1no)**
+
+LoRA training and evaluation tooling, prompt and tool audits, trace reviews, and fifteen submissions: every route we tried, and every question we chased down together, is recorded here.
 
 ## Sources and attribution
 
