@@ -7,14 +7,14 @@
 Experiments, tooling and lessons from our five-person team in the Kaggle Gemma 4 Developer Agent competition.
 
 [![Kaggle competition](https://img.shields.io/badge/Kaggle-Competition-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/gemma-4-developer-agent)
-[![Final result](https://img.shields.io/badge/Private%20LB-0.13%20%C2%B7%20rank%203%2C152-E76F51?style=flat-square&logo=kaggle&logoColor=white)](docs/experiments/2026-12-05-final-results.md)
+[![Best private score](https://img.shields.io/badge/Best%20private%20score-0.17-E76F51?style=flat-square&logo=kaggle&logoColor=white)](docs/experiments/2026-12-05-final-results.md)
 [![Retrospective slides](https://img.shields.io/badge/Slides-Retrospective-B5483B?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12)
 <br>
 [![Repository checks](https://img.shields.io/github/actions/workflow/status/jwj1342/gemma-agent-lab/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=checks)](https://github.com/jwj1342/gemma-agent-lab/actions/workflows/ci.yml)
 [![Repository map](https://img.shields.io/badge/Docs-Repository%20map-40513B?style=flat-square&logo=readthedocs&logoColor=white)](docs/repository-map.md)
 [![Data archive](https://img.shields.io/badge/Data-Archive-946B2D?style=flat-square&logo=github&logoColor=white)](data/gemma-agent-lab-data/README.md)
 
-[Getting started](#getting-started) · [Results](#verified-results) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[Results](#verified-results) · [Documentation](#documentation)
 
 </div>
 
@@ -26,7 +26,7 @@ Experiments, tooling and lessons from our five-person team in the Kaggle Gemma 4
 
 This repository is our team's research workspace and post-competition archive: the tooling to package and evaluate agents, a report for every route we tried, all fifteen submissions, and the data behind them.
 
-> **The competition closed on December 2, 2026.** Our final private score was **0.13** (rank 3,152 of 7,142 teams), with 0.18 on the public half. The [final results](docs/experiments/2026-12-05-final-results.md) list all fifteen submissions, and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12) tell the whole story.
+> **The competition closed on December 2, 2026.** Our best submission, the edit-early prompt rule of October 19, scored **0.17** on the private leaderboard. The final ranking counted 0.13 from our two final picks (rank 3,152 of 7,142 teams), with 0.18 on the public half. The [final results](docs/experiments/2026-12-05-final-results.md) list all fifteen submissions, and the [retrospective slides](https://github.com/jwj1342/gemma-agent-lab/releases/tag/retrospective-2026-12) tell the whole story.
 
 ## 🔬 Research routes
 
@@ -69,59 +69,6 @@ These smoke tests cover one public task. They do not establish full-benchmark pe
 
 The local development cohort uses public tasks and H100 resources. Its resolution rate is separate
 from the competition leaderboard; evaluating a new method still requires fresh inference and grading.
-
-<a id="getting-started"></a>
-
-## 🚀 Getting started
-
-**New to the workspace?** Use the [repository map](docs/repository-map.md) to find files and the
-[Kaggle walkthrough](docs/kaggle-runtime.md) to run our baseline with your own account.
-For repeated method comparisons on our prepared H100 environment, use the
-[local evaluation guide](docs/local-evaluation.md): fixed cohorts, one model startup per batch,
-cached environment controls, resumable results, and paired reports.
-
-You can begin on a regular laptop. The packaging check below uses only Python 3.10+ and its standard library; GPU experiments can run in a Kaggle notebook.
-
-### 1. Clone the workspace
-
-Clone with GitHub CLI, or with plain Git from the same URL:
-
-```bash
-gh repo clone jwj1342/gemma-agent-lab
-cd gemma-agent-lab
-```
-
-### 2. Check the baseline package
-
-```bash
-python3 scripts/build_submission.py \
-  --agent-dir configs/baseline \
-  --output runs/local-packaging/submission.zip
-```
-
-This creates a reproducible ZIP and a file-hash manifest. It does not run a model or upload a competition submission.
-
-### 3. Run your first agent experiment
-
-Generate a private Kaggle notebook from the team's baseline. Replace the owner with your Kaggle username:
-
-```bash
-python3 scripts/prepare_kaggle_runtime.py \
-  --owner YOUR_KAGGLE_USERNAME --slug gemma4-first-smoke \
-  --agent-dir configs/baseline --task-id rich_3454 \
-  --output runs/first-kaggle-smoke/notebook
-```
-
-This prepares files locally using only Python's standard library. The notebook reads data and weights
-from Kaggle Inputs when it runs. Follow the [Kaggle walkthrough](docs/kaggle-runtime.md) to check
-quota, launch L4×4, and inspect results. The [official starter](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent)
-is also available for a browser-first introduction.
-
-For a first contribution, open an Issue with a small hypothesis, make one change on a branch, and compare it against the baseline. The [contribution guide](CONTRIBUTING.md) explains the PR workflow and experiment records.
-
-If an official dependency update stops notebook preparation, see the
-[wheelhouse update guide](docs/wheelhouse-updates.md). Known snapshots are accepted
-automatically; `--wheelhouse-mode record` enables a documented exploratory update.
 
 ## 🗂️ Repository structure
 
