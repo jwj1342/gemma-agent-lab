@@ -1,0 +1,22 @@
+{
+  "task_id": "tenacity_645",
+  "status": "verified",
+  "kernel": "junzhejiao/teacher-verification-20261126-case5",
+  "versions_attempted": 4,
+  "patch_sha256": "31abc717522cf61f5e07650ee5c0870f27b4801f0a989cce2df639a2c14cbce9",
+  "stream_log_sha256": "6f53a4bb004fcca2f5dc4742644404d54bded5366ba773ddeca40f2b54eec571",
+  "second_stream_log_sha256": "94ff092e7fd5689b246a86463111c7e97248cb2dc17c54fa496a8767d8963085",
+  "reason": "hatch-vcs metadata needs .git; sandbox venv had no pip on retry so the setup hook raised ContainerSetupError",
+  "note": "Official v31 verifier; the fallback path is logged as \"workspace.pth fallback applied\".",
+  "checks": {
+    "empty_patch_fails_tests": true,
+    "gold_patch_passes_tests": true
+  },
+  "valid": true,
+  "empty_rc": 1,
+  "gold_rc": 0,
+  "teacher_resolved": true,
+  "teacher_rc": 0,
+  "teacher_error": null,
+  "harness_fix": "make_mined_verifier_notebook.py now exports SETUPTOOLS_SCM_PRETEND_VERSION(_FOR_<DIST>) and falls back to a site-packages workspace.pth when the editable build fails"
+}

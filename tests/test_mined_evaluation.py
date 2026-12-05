@@ -2,6 +2,7 @@
 import ast
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -150,13 +151,27 @@ class MinedControlTests(unittest.TestCase):
             return SimpleNamespace(returncode=0, stdout='', stderr='')
 
         source = VERIFIER_CELL.split('def offline_dependencies', 1)[1].split("assert version('swegemma')", 1)[0]
-        namespace = {'Path': Path, 'sys': sys, 'subprocess': SimpleNamespace(run=run),
+        namespace = {'Path': Path, 'os': os, 'sys': sys, 'subprocess': SimpleNamespace(run=run),
                      'wheels': self.work / 'wheels', 'ContainerSetupError': RuntimeError,
                      'SANDBOX_BOOTSTRAP': builder.SANDBOX_BOOTSTRAP, 'REQUIREMENTS': {}}
         exec('def offline_dependencies' + source, namespace)
         manager = SimpleNamespace(sandboxes={'sandbox': {'workspace': workspace, 'venv': self.work / 'venv'}})
         namespace['offline_dependencies'](manager, 'sandbox', repo='example/fixture')
         self.assertTrue(state['editable'])
+
+    def test_teacher_prediction_cannot_target_an_unselected_task(self):
+        tasks = self.work / 'teacher-tasks.jsonl'
+        tasks.write_text(json.dumps({'instance_id': 'selected', 'repo': 'example/repo',
+                                    'base_commit': 'a' * 40}) + '\n')
+        prediction = self.work / 'prediction.json'
+        prediction.write_text(json.dumps({'task_id': 'another', 'agent_patch': 'a patch'}))
+        output = self.work / 'teacher-notebook'
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/make_mined_verifier_notebook.py'),
+                               '--tasks', str(tasks), '--ids', 'selected', '--prediction', str(prediction),
+                               '--out', str(output)], capture_output=True, text=True)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn('selected task', done.stderr)
+        self.assertFalse(output.exists())
 
 
 if __name__ == '__main__':
