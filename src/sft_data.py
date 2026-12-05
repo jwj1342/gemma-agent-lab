@@ -112,8 +112,32 @@ def convert_call(call):
     return {"id": call["id"], "type": "function", "function": {"name": name, "arguments": args}}
 
 
-def convert_trajectory(row, reject_setup_actions=False):
-    """Keep successful upstream trajectories; preserve raw observations with path normalization."""
+def assistant_reasoning(message):
+    """Prefer explicit text reasoning fields, including an explicitly empty value.
+
+    Conflicting explicit fields are rejected. Only when neither is present,
+    native tool-call messages use text_content(content) as reasoning. Dedicated
+    annotations take priority to avoid duplicating or conflating the two sources.
+    Terminal prose and XML-only actions are not reinterpreted as reasoning.
+    """
+    fields = [message[key] for key in ("reasoning", "reasoning_content")
+              if message.get(key) is not None]
+    if any(not isinstance(value, str) for value in fields):
+        raise UnsupportedAction("Reasoning must be plain text")
+    if len(set(fields)) > 1:
+        raise UnsupportedAction("Conflicting reasoning fields")
+    return fields[0] if fields else (text_content(message.get("content"))
+                                    if message.get("tool_calls") else "")
+
+
+def convert_trajectory(row, reject_setup_actions=False, preserve_reasoning=False, export_stats=None):
+    """Keep upstream observations and native tool reasoning under the opt-in flag.
+
+    Kaggle v2 serializes reasoning only beside tool_calls. Omit terminal reasoning
+    instead of moving it into visible content or modifying the official template.
+    Count nonempty terminal reasoning omissions in optional export_stats; keep the
+    terminal answer itself. Without the flag, actions-only behavior is unchanged.
+    """
     if row.get("resolved") is not True:
         raise UnsupportedAction("Upstream trajectory is not marked resolved")
     messages = [{"role": "system", "content": SYSTEM}]
@@ -124,6 +148,7 @@ def convert_trajectory(row, reject_setup_actions=False):
         if role == "system":
             continue
         if role == "assistant":
+            reasoning = assistant_reasoning(original) if preserve_reasoning else ""
             converted = [convert_call(c) for c in original.get("tool_calls") or []]
             if reject_setup_actions and any(c["function"]["name"] == "run_command"
                     and is_setup_command(c["function"]["arguments"]["command"]) for c in converted):
@@ -133,11 +158,17 @@ def convert_trajectory(row, reject_setup_actions=False):
                 if (source_index == len(originals) - 1 and messages[-1]["role"] == "tool"
                         and messages[-1].get("name") == "submit_patch"
                         and text_content(original.get("content")).strip()):
-                    messages.append({"role": "assistant", "content": text_content(original["content"])})
+                    final = {"role": "assistant", "content": text_content(original["content"])}
+                    if reasoning and export_stats is not None:
+                        export_stats["terminal_reasoning_dropped"] = export_stats.get("terminal_reasoning_dropped", 0) + 1
+                    messages.append(final)
                     break
                 continue
             calls.update({c["id"]: c["function"]["name"] for c in converted})
-            messages.append({"role": "assistant", "content": "", "tool_calls": converted})
+            assistant = {"role": "assistant", "content": "", "tool_calls": converted}
+            if reasoning:
+                assistant["reasoning"] = workspace_text(reasoning)
+            messages.append(assistant)
         elif role == "tool":
             ids = original.get("tool_call_ids") or [original.get("tool_call_id")]
             if len(ids) != 1 or ids[0] not in calls:
