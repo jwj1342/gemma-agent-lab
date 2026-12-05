@@ -107,15 +107,6 @@ from the competition leaderboard; evaluating a new method still requires fresh i
 
 The [32-page kickoff presentation](https://www.overleaf.com/project/6ac31a4a617496d875323ad8) introduces coding agents, the competition, research directions, and team workflows. It is maintained separately in Overleaf and is excluded from this repository.
 
-## 🤝 Reproducibility and collaboration
-
-- **Keep comparisons explicit.** Record code/configuration revisions, task splits, model/data versions, seeds, resources, timing, and measured outcomes.
-- **Separate inputs from answers.** Reference patches and validation labels stay outside agent inference inputs.
-- **Share compact evidence.** Commit reports and manifests; keep datasets, weights, full logs, checkpoints, and credentials in their appropriate private storage.
-- **Review changes together.** Use feature branches, [Issues](https://github.com/jwj1342/gemma-agent-lab/issues), and [pull requests](https://github.com/jwj1342/gemma-agent-lab/pulls). Coordinate official submissions across the team.
-
-A clone does not include model weights, competition archives, local environments, or historical run outputs. Existing Trillium paths refer to the maintainer's workspace, `/scratch/jwj/kaggle_gemma4_agent`; other accounts need their own setup. GitHub access, Kaggle team membership, and cluster permissions are independent.
-
 ## 🙌 Thanks
 
 Thanks to everyone who spent these two months on the competition together:
