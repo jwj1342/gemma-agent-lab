@@ -27,6 +27,9 @@ def main():
     source.add_argument('--run-dir', type=Path, help='Existing frozen evaluation run')
     source.add_argument('--agent-dir', type=Path, help='Agent configuration; no local competition data needed')
     parser.add_argument('--task-id', help='Public task to select from Kaggle inputs, with --agent-dir')
+    parser.add_argument('--task-ids', nargs='+', help='Public task IDs to freeze from Kaggle inputs, with --agent-dir')
+    parser.add_argument('--per-task-controls', action='store_true',
+                        help='Exclude batch tasks without valid official empty and gold controls before inference')
     parser.add_argument('--slug', default='gemma4-official-runtime-smoke')
     parser.add_argument('--title', default='Gemma4 Official Runtime Smoke')
     parser.add_argument('--output', type=Path, required=True)
@@ -42,10 +45,12 @@ def main():
             parser.error('--wheelhouse-snapshot requires --wheelhouse-mode verified')
         if args.wheelhouse_snapshot not in {s['id'] for s in snapshots}:
             parser.error('Unknown wheelhouse snapshot: ' + args.wheelhouse_snapshot)
-    if args.agent_dir and not args.task_id:
-        parser.error('--agent-dir requires --task-id')
-    if args.run_dir and args.task_id:
-        parser.error('--run-dir already records its task; omit --task-id')
+    if args.task_id and args.task_ids:
+        parser.error('Choose --task-id or --task-ids')
+    if args.agent_dir and not (args.task_id or args.task_ids):
+        parser.error('--agent-dir requires a task selection')
+    if args.run_dir and (args.task_id or args.task_ids):
+        parser.error('--run-dir already records its task selection')
     if args.output.exists():
         raise ValueError('Output directory exists; choose a new path to preserve previous notebook evidence')
     try:
@@ -69,17 +74,22 @@ def main():
             bundle_path = Path(temporary) / 'submission.zip'
             archive_manifest = build(args.agent_dir, bundle_path)
             bundle = bundle_path.read_bytes()
-        run = {'task_id': args.task_id, 'agent_archive_sha256': archive_manifest['sha256'],
+        run = {'task_id': args.task_id, 'task_ids': args.task_ids, 'agent_archive_sha256': archive_manifest['sha256'],
                'git_revision': git_revision}
         public_task = None
     if len(bundle) > 5 * 1024**2:
         raise ValueError('Inline runtime notebook only supports small baseline bundles')
     task_ids = run.get('task_ids') or [run['task_id']]
+    if len(task_ids) != len(set(task_ids)):
+        parser.error('Task IDs must be unique')
+    if args.per_task_controls and len(task_ids) < 2:
+        parser.error('--per-task-controls requires a batch')
     if hashlib.sha256(bundle).hexdigest() != run['agent_archive_sha256']:
         raise ValueError('Run bundle hash changed')
     official = json.loads((root / 'resource/notebooks/official/kernel-metadata.json').read_text())
     payload = {'bundle': base64.b64encode(bundle).decode(), 'bundle_sha256': run['agent_archive_sha256'],
                'archive_manifest': archive_manifest,
+               'per_task_controls': args.per_task_controls,
                'public_task': public_task, 'public_fields': sorted(PUBLIC_FIELDS), 'task_ids': task_ids,
                'git_revision': git_revision,
                'source_run_git_revision': run.get('git_revision') if args.run_dir else None,
@@ -92,7 +102,8 @@ def main():
     payload['script_sha256'] = {name: hashlib.sha256(source.encode()).hexdigest()
                                 for name, source in payload['scripts'].items()}
     encoded = base64.b64encode(json.dumps(payload).encode()).decode()
-    setup = '''import base64, hashlib, json, os, subprocess, sys, zipfile, io
+    setup = '''import base64, hashlib, json, os, subprocess, sys, zipfile, io, time
+STARTED = time.monotonic()
 from pathlib import Path
 PAYLOAD = json.loads(base64.b64decode(PAYLOAD_B64))
 WORK = Path('/kaggle/working/runtime-smoke')
@@ -131,7 +142,7 @@ with zipfile.ZipFile(io.BytesIO(raw)) as archive:
 (WORK/'inputs/submission.zip').write_bytes(raw)
 archive_manifest = dict(PAYLOAD['archive_manifest'], archive=str(WORK/'inputs/submission.zip'))
 (WORK/'inputs/submission.manifest.json').write_text(json.dumps(archive_manifest, indent=2) + '\\n')
-(WORK/'inputs/tasks.jsonl').write_text(task_text)
+(WORK/'inputs/tasks.jsonl').write_bytes(task_text.encode())
 (WORK/'run-manifest.json').write_text(json.dumps({
     **({'task_id': IDS[0]} if len(IDS) == 1 else {'task_ids': IDS}), 'git_revision': PAYLOAD['git_revision'],
     'source_run_git_revision': PAYLOAD['source_run_git_revision'],
@@ -181,7 +192,9 @@ if completed.returncode:
     completed.check_returncode()
 print('Official patched wheels installed; helper scripts use fresh Python processes.')
 '''
-    evaluate = '''def run_script(script, arguments, phase, log_name):
+    evaluate = '''PHASE_SECONDS = {}
+def run_script(script, arguments, phase, log_name):
+    started = time.monotonic()
     stage=WORK/phase;stage.mkdir(parents=True,exist_ok=True)
     for name in ('home','tmp','cache'):(stage/name).mkdir(exist_ok=True)
     env=os.environ.copy()
@@ -201,6 +214,7 @@ print('Official patched wheels installed; helper scripts use fresh Python proces
                                  env=env,stdout=log,stderr=subprocess.STDOUT)
     print(path.read_text(errors='replace')[-8000:],flush=True)
     completed.check_returncode()
+    PHASE_SECONDS[log_name] = round(time.monotonic() - started, 3)
 
 hardware=subprocess.check_output(['nvidia-smi','--query-gpu=name,memory.total,driver_version','--format=csv'],text=True)
 (WORK/'hardware.csv').write_text(hardware);print(hardware)
@@ -226,27 +240,48 @@ else:
     for source in ['empty','gold']:
         run_script('evaluate_agent.py',['verify',*selection,'--tasks',DATA/'tasks.jsonl','--patch-source',source,
                                        '--results',WORK/'verify'/source],'verify',source+'.log')
-    run_script('evaluate_agent.py',['infer',*selection,'--tasks',WORK/'inputs/tasks.jsonl',
-                                   '--model',MODEL,'--tensor-parallel-size','4','--gpu-memory-utilization','0.90',
-                                   '--results',WORK/'infer/results'],'infer','inference.log')
-    run_script('evaluate_agent.py',['verify',*selection,'--tasks',DATA/'tasks.jsonl','--patch-source','agent',
-                                   '--prediction',WORK/'infer/prediction.json','--results',WORK/'verify/agent'],
-                                   'verify','agent.log')
     def read(path):
         return json.loads(path.read_text()) if path.exists() else {}
+    sys.path.insert(0, str(WORK/'scripts'))
+    from summarize_eval_smoke import control_checks, ordinary_test_failure
+    valid_ids = []
+    for task_id in IDS:
+        empty, gold = (read(WORK/'verify'/phase/task_id/'result.json') for phase in ('empty','gold'))
+        try:
+            valid = all(control_checks(empty, gold, task_id).values())
+        except ValueError:
+            valid = False
+        if valid:
+            valid_ids.append(task_id)
+    measured_ids = valid_ids if PAYLOAD.get('per_task_controls') or valid_ids == IDS else []
+    if measured_ids:
+        measured=['--task-ids',*measured_ids,'--data-dir',DATA,'--agent-dir',AGENT]
+        run_script('evaluate_agent.py',['infer',*measured,'--tasks',WORK/'inputs/tasks.jsonl',
+                                       '--model',MODEL,'--tensor-parallel-size','4','--gpu-memory-utilization','0.90',
+                                       '--results',WORK/'infer/results'],'infer','inference.log')
+        run_script('evaluate_agent.py',['verify',*measured,'--tasks',DATA/'tasks.jsonl','--patch-source','agent',
+                                       '--prediction',WORK/'infer/prediction.json','--results',WORK/'verify/agent'],
+                                       'verify','agent.log')
     rows=[]
     for task_id in IDS:
         empty,gold,agent=(read(WORK/'verify'/phase/task_id/'result.json') for phase in ('empty','gold','agent'))
         inference=read(WORK/'infer'/task_id/'results/result.json')
-        valid=empty.get('resolved') is False and gold.get('resolved') is True
-        rows.append({'task_id':task_id,'controls_valid':valid,'resolved':bool(agent.get('resolved')) if valid else None,
+        valid=task_id in valid_ids
+        rows.append({'task_id':task_id,'controls_valid':valid,'inference_attempted':task_id in measured_ids,
+                     'resolved':agent.get('resolved') if valid else None,
+                     'test_exit_code':agent.get('test_exit_code'),'verify_error':agent.get('error_message'),
+                     'verification_completed': bool(agent.get('resolved')) or ordinary_test_failure(agent),
                      'agent_seconds':inference.get('agent_seconds'),'tool_calls':inference.get('tool_calls'),
                      'error':inference.get('error')})
     valid=[row for row in rows if row['controls_valid']]
-    summary={'task_count':len(IDS),'valid_controls':len(valid),'resolved':sum(row['resolved'] for row in valid),
+    summary={'task_count':len(IDS),'valid_controls':len(valid),'resolved':sum(row['resolved'] is True for row in valid),
+             'measured_tasks':len(measured_ids),'wall_seconds':round(time.monotonic()-STARTED,3),
+             'phase_seconds':PHASE_SECONDS,'input_manifest':read(WORK/'run-manifest.json'),
              'tasks':rows,'scope':'Private L4x4 run of public tasks; not a competition score'}
     (WORK/'cohort-summary.json').write_text(json.dumps(summary,indent=2)+'\\n')
     print(json.dumps({key:summary[key] for key in ('task_count','valid_controls','resolved')}))
+    summary.pop('input_manifest')
+    print('L4_TIMING_RESULT ' + json.dumps(summary), flush=True)
 Path('/kaggle/working/submission.zip').write_bytes(base64.b64decode(PAYLOAD['bundle']))
 print('Run complete; this notebook has NOT submitted a competition entry.')
 '''
