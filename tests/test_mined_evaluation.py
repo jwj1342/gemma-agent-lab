@@ -2,6 +2,7 @@
 import ast
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -150,7 +151,7 @@ class MinedControlTests(unittest.TestCase):
             return SimpleNamespace(returncode=0, stdout='', stderr='')
 
         source = VERIFIER_CELL.split('def offline_dependencies', 1)[1].split("assert version('swegemma')", 1)[0]
-        namespace = {'Path': Path, 'sys': sys, 'subprocess': SimpleNamespace(run=run),
+        namespace = {'Path': Path, 'os': os, 'sys': sys, 'subprocess': SimpleNamespace(run=run),
                      'wheels': self.work / 'wheels', 'ContainerSetupError': RuntimeError,
                      'SANDBOX_BOOTSTRAP': builder.SANDBOX_BOOTSTRAP, 'REQUIREMENTS': {}}
         exec('def offline_dependencies' + source, namespace)
